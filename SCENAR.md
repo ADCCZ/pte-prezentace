@@ -12,7 +12,7 @@ V prezentaci otevře klávesa **P** režim řečníka s tímto textem, časovač
 
 *0:00–0:35 · cca 35 s*
 
-[PŘÍPRAVA: běží docker compose up -d; v prohlížeči otevřené záložky Load a Swagger; ve Swaggeru už vytvořený produkt „Demo pizza“ (dodavatel) a objednávka s ním (zákazník), viz Příprava na konci.] Dobrý den, jmenuju se Oldřich Jan Švehla. Testoval jsem **svou semestrálku z KIV/WEB, rozvoz jídla Délicious**. Poslal jsem na ni **skoro tři sta tisíc požadavků** a půl hodiny ji rozbíjel fuzzer. Ukážu, kde se láme, co k tomu řekl monitoring, a **dvě chyby, o kterých jsem jako autor nevěděl**.
+[PŘÍPRAVA: běží docker compose up -d; v prohlížeči otevřené záložky Load a Swagger; ve Swaggeru už vytvořený produkt „Demo pizza“ (dodavatel) a objednávka s ním (zákazník), postup je ve scénáři hned na začátku, „Příprava krok za krokem“.] Dobrý den, jmenuju se Oldřich Jan Švehla. Testoval jsem **svou semestrálku z KIV/WEB, rozvoz jídla Délicious**. Poslal jsem na ni **skoro tři sta tisíc požadavků** a půl hodiny ji rozbíjel fuzzer. Ukážu, kde se láme, co k tomu řekl monitoring, a **dvě chyby, o kterých jsem jako autor nevěděl**.
 
 ## 02 · Výsledek v kostce
 

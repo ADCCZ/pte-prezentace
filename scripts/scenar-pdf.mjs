@@ -64,6 +64,7 @@ const sections = slides
 
 const font = (pkg, f) => pathToFileURL(join(root, 'node_modules', pkg, f)).href;
 const study = readFileSync(join(root, 'scripts', 'priprava.html'), 'utf8');
+const prep = readFileSync(join(root, 'scripts', 'pripravit.html'), 'utf8');
 const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
 <link rel="stylesheet" href="${font('@fontsource/instrument-serif', '400.css')}">
 <link rel="stylesheet" href="${font('@fontsource/instrument-serif', '400-italic.css')}">
@@ -102,6 +103,10 @@ const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
 
   /* studijní příloha */
   .study { break-before: page; }
+  .after-prep { break-after: page; }
+  .study.prep { break-before: auto; margin-top: 9mm; }
+  .prep code { font: 8.4pt/1.5 'JetBrains Mono', monospace; background: #ECE7DC; padding: 0 2pt; overflow-wrap: anywhere; }
+  .prep ol ol { margin-top: 2pt; }
   .study h1 { font-size: 26pt; line-height: 1.05; font-weight: 650; margin-bottom: 4pt; }
   .study .lead { color: var(--muted); font-size: 10.6pt; margin-bottom: 6mm; }
   .study h2 { font-size: 14.5pt; margin: 7mm 0 3mm; padding-top: 3mm; border-top: 1pt solid var(--line); break-after: avoid; }
@@ -134,6 +139,8 @@ const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
   <div><b>Klik</b><span class="klik">▶ KLIK</span> posune slide o krok (šipka → nebo mezerník).</div>
   <div><b>Čas</b>Kumulativní plán; v prezentaci ukazuje režim řečníka (klávesa P) i časovač.</div>
 </div>
+${prep}
+<div class="after-prep"></div>
 ${sections}
 ${study}
 </body></html>`;

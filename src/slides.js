@@ -99,7 +99,7 @@ export const slides = [
 <p class="body" style="left:128px;top:520px;width:860px;color:${C.onDarkMuted}">OpenTelemetry a Kibana, pět scénářů v k6 a RESTler nad vlastní webovou aplikací.</p>
 <p class="label" style="left:128px;top:990px;width:800px;color:${C.onDark}">Oldřich Jan Švehla</p>
 <p class="label right" style="left:992px;top:990px;width:800px">16. 12. 2026</p>`,
-    notes: `[PŘÍPRAVA: běží docker compose up -d; v prohlížeči otevřené záložky Load a Swagger; ve Swaggeru už vytvořený produkt „Demo pizza“ (dodavatel) a objednávka s ním (zákazník), viz Příprava na konci.] Dobrý den, jmenuju se Oldřich Jan Švehla. Testoval jsem ==svou semestrálku z KIV/WEB, rozvoz jídla Délicious==. Poslal jsem na ni ==skoro tři sta tisíc požadavků== a půl hodiny ji rozbíjel fuzzer. Ukážu, kde se láme, co k tomu řekl monitoring, a ==dvě chyby, o kterých jsem jako autor nevěděl==.`,
+    notes: `[PŘÍPRAVA: běží docker compose up -d; v prohlížeči otevřené záložky Load a Swagger; ve Swaggeru už vytvořený produkt „Demo pizza“ (dodavatel) a objednávka s ním (zákazník), postup je ve scénáři hned na začátku, „Příprava krok za krokem“.] Dobrý den, jmenuju se Oldřich Jan Švehla. Testoval jsem ==svou semestrálku z KIV/WEB, rozvoz jídla Délicious==. Poslal jsem na ni ==skoro tři sta tisíc požadavků== a půl hodiny ji rozbíjel fuzzer. Ukážu, kde se láme, co k tomu řekl monitoring, a ==dvě chyby, o kterých jsem jako autor nevěděl==.`,
   },
 
   {

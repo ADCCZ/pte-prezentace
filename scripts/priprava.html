@@ -1,18 +1,6 @@
 <section class="study">
   <p class="eyebrow">Příloha</p>
-  <h1>Příprava a otázky</h1>
-  <h2>Před prezentací (15 minut předem)</h2>
-  <ol>
-    <li>Docker Desktop zapnutý; ve složce semestrálky <b>docker compose up -d</b> (nikdy ne <b>down -v</b> – smazala by se naměřená data).</li>
-    <li>V prohlížeči otevřené jen dvě záložky: dashboard s rozsahem <b>Load</b> (z PREDVEDENI.md) a <b>Swagger</b> (localhost:8080/api-docs.html), obě jednou načtené. Stress, Spike a Fuzzing se živě neukazují, grafy jsou na slidech. Záložky si připrav jen pro případ dotazu.</li>
-    <li><b>Ukázka chyby připravená předem</b> (živě pak jen 3 kroky): ve Swaggeru <i>POST /auth/login</i> jako dodavatel@test.cz → Authorize → <i>POST /products</i> {"name":"Demo pizza","price":150} a poznamenat si <i>product_id</i>; pak login jako zakaznik@test.cz → Authorize → <i>POST /orders</i> {"items":[{"product_id":&lt;id&gt;,"quantity":1}],"delivery_address":"Univerzitní 8, Plzeň","phone":"+420777123456"}. Nakonec se ve Swaggeru znovu přihlásit jako <b>dodavatel</b> (DELETE produktu smí jen vlastník) a mít předvyplněné <i>DELETE /products/{id}</i>.</li>
-    <li>pwsh otevřený ve složce semestrálky s připraveným příkazem <b>Get-Content tools\consistency.sql | docker compose exec -T db mariadb -uroot -proot foodapp</b> (šipka nahoru ho vrátí, slide 16).</li>
-    <li>Nabíječka, režim Nerušit, prezentace na celou obrazovku (F), řečník v druhém okně (P).</li>
-    <li>Záloha: screenshoty dashboardu (Load, tabulka Endpointy) a výstupu kontroly konzistence pro případ, že živá ukázka nepůjde.</li>
-    <li>Nahlas si to jednou projdi se stopkami: cíl 10–11 minut. Když budeš nad 12, zkrať ukázku v Kibaně na samotnou tabulku Endpointy.</li>
-    <li>Po živé ukázce obnovit DB: <b>docker compose rm -sf db; docker volume rm pte-foodapp_db-data; docker compose up -d</b>.</li>
-  </ol>
-  <h2>Možné otázky</h2>
+  <h1>Možné otázky</h1>
   <dl class="qa">
     <dt>Proč Kibana, a ne Grafana?</dt><dd>Kibanu jsme používali na cvičení i v 1. projektu. Data jdou přes OpenTelemetry do Elasticsearch, Grafana by se dala napojit na stejná data bez změny aplikace.</dd>
     <dt>Proč vlastní instrumentace, a ne oficiální SDK?</dt><dd>Oficiální PHP SDK potřebuje rozšíření a Composer balíčky. Moje knihovna běží bez nich v Dockeru i v XAMPPu, formát je ověřený proti protobuf schématu OTLP.</dd>
