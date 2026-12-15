@@ -10,7 +10,7 @@ export const titles = {
   scenare: 'Zátěžové scénáře',
   vysledky: 'Přehled výsledků',
   stopy: 'Baseline a load: tři stopy',
-  stress: 'Stress test: bod zlomu (ukázka v Kibaně)',
+  stress: 'Stress test: bod zlomu',
   spike: 'Spike test',
   d3: 'Předěl: Fuzzing',
   restler: 'RESTler: konfigurace a pokrytí',

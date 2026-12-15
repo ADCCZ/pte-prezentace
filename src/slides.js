@@ -77,7 +77,7 @@ export const slides = [
     id: 'cover',
     cls: 'dark',
     head: false,
-    sec: 30,
+    sec: 35,
     html: `
 <svg aria-label="Propustnost serveru roste s počtem uživatelů a od 150 uživatelů se zastaví" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
   <line x1="1060" y1="560" x2="1060" y2="968" stroke="${C.plumLight}" stroke-width="3" stroke-dasharray="10 9"/>
@@ -93,14 +93,14 @@ export const slides = [
   <text x="1880" y="670" text-anchor="end" fill="${C.amber}" font-size="22" letter-spacing="1.5" ${MONO}>~175 REQ/S A DÁL NIC</text>
 </svg>
 <div class="brand" style="left:128px;top:96px"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#E8794A" fill-rule="evenodd" d="M.5 6a.5.5 0 0 0-.488.608l1.652 7.434A2.5 2.5 0 0 0 4.104 16h5.792a2.5 2.5 0 0 0 2.44-1.958l.131-.59a3 3 0 0 0 1.3-5.854l.221-.99A.5.5 0 0 0 13.5 6H.5ZM13 12.5a2.010 2.010 0 0 1-.316-.025l.867-3.898A2.001 2.001 0 0 1 13 12.5Z"/><path fill="#E8794A" d="M4.4.8 4.2 1.1c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C3.1 2.9 3 2.4 3 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 4.4.8Zm3 0-.2.3c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C6.1 2.9 6 2.4 6 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 7.4.8Zm3 0-.2.3c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C9.1 2.9 9 2.4 9 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 10.4.8Z"/></svg><span>Délicious</span></div>
-<p class="label right" style="left:992px;top:108px;width:800px">Protokol č. 2 · 19 listů · 12:40 min</p>
+<p class="label right" style="left:992px;top:108px;width:800px">Protokol č. 2 · 19 listů · 10:30 min</p>
 <p class="kicker" style="left:128px;top:196px;width:1400px">2. samostatná práce · KIV/PTE Pokročilé testování · ZČU FAV</p>
 <h1 class="display" data-split style="left:120px;top:236px;width:1650px;font-size:184px">Délicious pod zátěží</h1>
 <p class="italic" style="left:128px;top:418px;width:1500px;font-size:70px;line-height:1.1"><span class="grad">monitoring, zátěž a fuzzing</span></p>
 <p class="body" style="left:128px;top:520px;width:860px;color:${C.onDarkMuted}">OpenTelemetry a Kibana, pět scénářů v k6 a RESTler nad vlastní webovou aplikací.</p>
 <p class="label" style="left:128px;top:990px;width:800px;color:${C.onDark}">Oldřich Jan Švehla</p>
 <p class="label right" style="left:992px;top:990px;width:800px">16. 12. 2026</p>`,
-    notes: `[UKÁZKA: před začátkem běží docker compose up -d a v prohlížeči jsou otevřené záložky Load, Stress, Spike, Fuzzing a Swagger.] Dobrý den, jmenuju se Oldřich Jan Švehla. Ve druhé samostatné práci jsem testoval aplikaci, kterou znám zevnitř – ==svou semestrálku z KIV/WEB, rozvoz jídla Délicious==. Poslal jsem na ni ==skoro tři sta tisíc požadavků==, z toho přes deset tisíc z fuzzeru, který data schválně rozbíjí. Ukážu, kde se aplikace láme, co mi o tom řekl monitoring, a ==dvě chyby, o kterých jsem jako autor neměl tušení==.`,
+    notes: `[PŘÍPRAVA: běží docker compose up -d; v prohlížeči otevřené záložky Load a Swagger; ve Swaggeru už vytvořený produkt „Demo pizza“ (dodavatel) a objednávka s ním (zákazník), viz Příprava na konci.] Dobrý den, jmenuju se Oldřich Jan Švehla. Testoval jsem ==svou semestrálku z KIV/WEB, rozvoz jídla Délicious==. Poslal jsem na ni ==skoro tři sta tisíc požadavků== a půl hodiny ji rozbíjel fuzzer. Ukážu, kde se láme, co k tomu řekl monitoring, a ==dvě chyby, o kterých jsem jako autor nevěděl==.`,
   },
 
   {
@@ -108,7 +108,7 @@ export const slides = [
     cls: 'paper',
     section: 'Výsledek v kostce',
     tr: 'slide',
-    sec: 25,
+    sec: 24,
     html: `
 <div class="panel" style="left:128px;top:150px;width:808px;height:520px">
   <p class="n">01  stabilita</p>
@@ -123,7 +123,7 @@ export const slides = [
   <p class="body" style="margin-top:24px"><b>Integrita dat:</b> smazání produktu potichu mění staré objednávky.</p>
 </div>
 <p class="italic" data-step="1" style="left:128px;top:760px;width:1664px;font-size:72px;line-height:1.1">Aplikace drží. <span class="plum">Nedrží server a data.</span></p>`,
-    notes: `Nejdřív, kam mířím. ==Aplikace během všech testů ani jednou nespadla== – nula odpovědí 5xx. Její limity jsou jinde: v ==konfiguraci webového serveru==, který při zhruba sto padesáti uživatelích přestane přijímat další, a v ==integritě dat==. [KLIK] Zkrátka: aplikace drží, nedrží server a data. Teď postupně, jak jsem na to přišel.`,
+    notes: `Výsledek předem: ==aplikace ani jednou nespadla==, nula odpovědí 5xx. Limity má jinde: ==v konfiguraci webového serveru== kolem sto padesáti uživatelů a ==v integritě dat==. [KLIK] Aplikace drží, nedrží server a data.`,
   },
 
   {
@@ -141,7 +141,7 @@ export const slides = [
     cls: 'paper',
     section: '01 · Aplikace a monitoring',
     tr: 'slide',
-    sec: 40,
+    sec: 28,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Testovaná aplikace</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Délicious: PHP, MVC, Twig, MariaDB</h2>
@@ -157,7 +157,7 @@ export const slides = [
   <tr><td>Validace, chyby s trace_id</td><td style="font-family:IBM Plex Mono,monospace;font-size:24px">400 401 403 404 409 422</td></tr>
 </table>
 <p class="small muted" style="left:900px;top:820px;width:892px">21 operací · OpenAPI 3.0 · Swagger UI na /api-docs.html</p>`,
-    notes: `Délicious je PHP aplikace – vlastní MVC, šablony Twig a MariaDB. Zákazník objedná jídlo, dodavatel spravuje nabídku a admin schvaluje dodavatele. ==Žádné API původně neměla==, a protože RESTler bez popisu API nejde použít, dopsal jsem ==API s jednadvaceti operacemi==. Validace je striktní: text místo ceny dostane 400, návrat dokončené objednávky do stavu pending 409. A ==každá chyba vrací trace_id== – k tomu se ještě vrátím.`,
+    notes: `Délicious je PHP aplikace s MariaDB: zákazník objednává, dodavatel spravuje nabídku, admin schvaluje. ==API původně neměla==, a protože RESTler bez popisu API nefunguje, ==dopsal jsem jednadvacet operací== s OpenAPI a Swaggerem. Validace je striktní a ==každá chyba vrací trace_id==.`,
   },
 
   {
@@ -165,7 +165,7 @@ export const slides = [
     cls: 'paper',
     section: '01 · Aplikace a monitoring',
     tr: 'slide',
-    sec: 45,
+    sec: 40,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Architektura · vše v Dockeru</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Aplikace, monitoring a generátory zátěže</h2>
@@ -197,7 +197,7 @@ export const slides = [
   ${box(1360, 150, 304, 130, 'Elasticsearch', ['8.19 · traces,', 'logs, metrics'], C.tealSoft, C.teal)}
   ${box(1360, 400, 304, 130, 'Kibana 8.19', ['dashboard,', 'Discover'], C.tealSoft, C.teal)}
 </svg>`,
-    notes: `Aplikace běží v Dockeru v Apachi s PHP, ==dvě jádra a gigabajt paměti==, vedle ní MariaDB. Zátěž posílá k6 z mého Windows a RESTler z kontejneru. Zelená část je monitoring: aplikace posílá ==trasy a logy přes OpenTelemetry do Collectoru==, ten k tomu sbírá metriky – procesor a paměť kontejnerů, ==obsazené procesy Apache== a spojení databáze – a všechno ukládá do Elasticsearch. Dívám se na to v Kibaně. Zadání zmiňuje Grafanu; zvolil jsem Kibanu z cvičení, ale ==data jdou přes OpenTelemetry==, takže Grafana by šla napojit bez změny aplikace.`,
+    notes: `Všechno běží v Dockeru, ==web má dvě jádra a gigabajt paměti==. Zátěž posílá k6 z Windows, fuzzer RESTler z kontejneru. Aplikace posílá ==trasy a logy přes OpenTelemetry==, Collector přidá metriky kontejnerů, ==procesů Apache== a databáze a ukládá je do Elasticsearch. Místo Grafany ze zadání používám Kibanu z cvičení; ==díky OpenTelemetry by šla Grafana připojit bez změny aplikace==.`,
   },
 
   {
@@ -205,7 +205,7 @@ export const slides = [
     cls: 'paper',
     section: '01 · Aplikace a monitoring',
     tr: 'slide',
-    sec: 75,
+    sec: 74,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Co se měří</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Trasy, logy a metriky v jednom dashboardu</h2>
@@ -223,7 +223,7 @@ export const slides = [
 </div>
 <p class="chip" style="left:128px;top:720px">Provoz · Výkonnost · Prostředky · Chybovost 4xx / 5xx · Průběh zátěže</p>
 <p class="body" data-step="1" style="left:128px;top:830px;width:1664px"><span class="mark">Živá ukázka v Kibaně</span> · 19 grafů, instrumentace PHP je vlastní lehká knihovna bez závislostí.</p>`,
-    notes: `Měřím tři věci. ==Trasy== – každý požadavek je span s cestou, kódem a dobou, a ==pod ním span každého SQL dotazu==. ==Logy== propojené s trasou přes trace_id. A ==metriky infrastruktury==. Instrumentaci jsem napsal jako malou knihovnu bez závislostí a formát ověřil proti schématu OpenTelemetry. [KLIK] Ukážu dashboard. [UKÁZKA: záložka „Load“, sjíždět dolů.] Nahoře provoz – load test nabíhá na dvacet a pak na padesát uživatelů. [UKÁZKA: tabulka „Endpointy“, sloupec SQL/req.] Tady mě nejvíc zaujal poslední sloupec: ==u většiny endpointů tři SQL dotazy na požadavek, u výpisu objednávek skoro devatenáct.== Dál jsou prostředky a chybovost, kde jsou ==zvlášť chyby serveru 5xx a zvlášť odmítnutí 4xx==. [UKÁZKA: zpět do prezentace.]`,
+    notes: `Měřím trasy, logy a metriky. Každý požadavek je span a ==pod ním span každého SQL dotazu==. [KLIK] [UKÁZKA asi 40 s: záložka „Load“ – nahoře provoz, pak tabulka „Endpointy“, sloupec SQL/req. Pak zpět do prezentace.] Tohle je dashboard z load testu. Nejzajímavější je poslední sloupec: ==u většiny endpointů tři SQL dotazy, u výpisu objednávek devatenáct==. Chyby serveru a odmítnutí 4xx mají ==každé svůj graf==.`,
   },
 
   {
@@ -241,7 +241,7 @@ export const slides = [
     cls: 'paper',
     section: '02 · Zátěž',
     tr: 'slide',
-    sec: 35,
+    sec: 27,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Zátěžové scénáře · k6</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Pět scénářů, stejné chování uživatelů</h2>
@@ -254,7 +254,7 @@ export const slides = [
   <tr><td>Soak</td><td>30 VU konstantně</td><td>hromadící se problémy</td><td class="v">60 min</td></tr>
 </table>
 <p class="chip" style="left:128px;top:800px">75 % zákazníci · 18 % dodavatelé · 7 % admini · pauza 1–3 s · před každým scénářem čistá DB</p>`,
-    notes: `Zátěž jsem generoval v k6 a ==všech pět scénářů má stejné chování uživatelů==: tři čtvrtiny zákazníci, kteří prohlížejí a objednávají, zbytek dodavatelé a admini, mezi kroky jedna až tři sekundy. Baseline pět uživatelů, load do padesáti, ==stress po schodech až na čtyři sta==, spike skok na tři sta a soak hodina s třiceti. ==Před každým scénářem čistá databáze==, aby šly výsledky porovnat.`,
+    notes: `Všech pět scénářů v k6 má ==stejné chování uživatelů==: hlavně zákazníci, kteří prohlížejí a objednávají, mezi kroky pauza. Liší se jen počtem uživatelů, ==od pěti v baseline po čtyři sta ve stressu==. ==Před každým scénářem čistá databáze.==`,
   },
 
   {
@@ -262,7 +262,7 @@ export const slides = [
     cls: 'paper',
     section: '02 · Zátěž',
     tr: 'slide',
-    sec: 35,
+    sec: 29,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Výsledky · odezva u klienta (k6)</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Do 50 uživatelů beze změny, pak timeouty</h2>
@@ -275,7 +275,7 @@ export const slides = [
   <tr><td>Soak</td><td class="v"><span data-count>65502</span></td><td class="v"><span data-count>4,6</span> ms</td><td class="v"><span data-count>13,8</span> ms</td><td class="teal">0 chyb za hodinu</td></tr>
 </table>
 <p class="body" data-step="1" style="left:128px;top:800px;width:1664px"><span class="mark">Ve všech scénářích 0× HTTP 5xx.</span> Aplikace nespadla, požadavky se k ní jen nedostaly.</p>`,
-    notes: `Čísla z k6, tak jak to vidí uživatel. ==Baseline i load bez chyby, medián v obou 4,6 milisekundy== – desetkrát víc uživatelů nic nezměnilo. Soak: hodina bez chyby a bez zpomalení. Timeouty přišly jen ve stressu a spiku. [KLIK] A hlavně: ==nikde ani jedna odpověď 5xx. Aplikace nespadla, požadavky se k ní jen nedostaly.==`,
+    notes: `Z pohledu uživatele: ==baseline i load mají medián 4,6 milisekundy==, desetkrát víc lidí nic nezměnilo, a hodina soaku proběhla bez zpomalení. Timeouty jen ve stressu a spiku. [KLIK] A ==nikde ani jedna 5xx: požadavky se k aplikaci jen nedostaly.==`,
   },
 
   {
@@ -283,7 +283,7 @@ export const slides = [
     cls: 'paper',
     section: '02 · Zátěž',
     tr: 'slide',
-    sec: 45,
+    sec: 39,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Baseline a load · co ukázal monitoring</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Tři stopy ještě před stress testem</h2>
@@ -303,7 +303,7 @@ export const slides = [
   <p class="small" style="margin-top:18px">obsazených při 50 VU, přitom CPU webu jen 5–17 %.</p>
 </div>
 <p class="italic" data-step="1" style="left:128px;top:760px;width:1664px;font-size:56px;line-height:1.15;border-left:6px solid ${C.plum};padding-left:36px">Hypotéza: kolem 150 uživatelů dojdou procesy Apache dřív než procesor.</p>`,
-    notes: `Už v load testu ukázal monitoring tři stopy. ==Výpis objednávek dělá osmnáct až třiadvacet SQL dotazů== – klasické N+1. ==Přihlášení trvá 46 milisekund==, protože bcrypt je schválně pomalý. A třetí mě překvapila: ==při padesáti uživatelích 53 obsazených procesů Apache, ale procesor jen na pět až sedmnáct procentech==. Každý uživatel drží keep-alive spojení a v režimu prefork drží spojení celý proces. Apache jich má sto padesát. [KLIK] Proto hypotéza: ==kolem sto padesáti uživatelů dojdou procesy dřív než procesor.==`,
+    notes: `Monitoring ukázal už v load testu tři stopy. ==N+1 u výpisu objednávek==, ==přihlášení za 46 milisekund== kvůli bcryptu, a hlavně ==53 obsazených procesů Apache při padesáti uživatelích, ale procesor do sedmnácti procent==. Keep-alive spojení drží celý proces a Apache jich má sto padesát. [KLIK] Hypotéza: ==u sto padesáti uživatelů dojdou procesy dřív než procesor==.`,
   },
 
   {
@@ -311,7 +311,7 @@ export const slides = [
     cls: 'paper',
     section: '02 · Zátěž',
     tr: 'slide',
-    sec: 90,
+    sec: 47,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Stress test · 6. 12. 12:28–12:49</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Strop ~175 req/s při 150 uživatelích</h2>
@@ -327,7 +327,7 @@ export const slides = [
   <text x="${sx(150) + 16}" y="70" fill="${C.plum}" font-size="22" font-weight="600" ${MONO}>150/150 PROCESŮ APACHE · CPU JEN 38 %</text>
 </svg>
 <p class="body" data-step="2" style="left:128px;top:860px;width:1664px"><span class="mark">Server: 0× 5xx, P95 11 ms.</span> Klient: <b class="plum">2 673 timeoutů</b>. Fronta před Apachem není v trasách vidět.</p>`,
-    notes: `A přesně to se stalo. Propustnost roste do sto padesáti uživatelů – padesát osm, sto patnáct, sto šedesát šest požadavků za sekundu – a pak se ==zastaví kolem sto sedmdesáti pěti==, i když uživatelů přibývá až na čtyři sta třicet. [KLIK] V tu chvíli je ==obsazeno všech sto padesát procesů Apache==, ale procesor webu je na 38 procentech. ==Procesor to není.== [UKÁZKA: záložka „Stress“ – „Požadavky za sekundu“ (rovná čára od 12:33), „Apache: obsazené workery“ (150), „CPU kontejnerů“, „Chyby serveru (5xx)“ prázdný.] [KLIK] A tohle je pro mě nejdůležitější zjištění: ==graf chyb serveru je prázdný, ale k6 zaznamenal 2 673 timeoutů.== Požadavek, který čeká ve frontě Apache, se do PHP vůbec nedostane, takže pro něj nevznikne span. ==Přetížení ukázala až metrika procesů a měření u klienta.==`,
+    notes: `A to se potvrdilo. Propustnost roste a ==u sto padesáti uživatelů se zastaví kolem sto sedmdesáti pěti požadavků za sekundu==, i když uživatelů přibývá. [KLIK] Všech ==sto padesát procesů je obsazených, procesor na 38 procentech==. Výkon to není. [KLIK] A nejdůležitější: ==server nezaznamenal žádnou chybu, k6 přitom 2 673 timeoutů==. Požadavek čekající ve frontě Apache se do PHP nedostane, takže ==ho trasy nevidí==.`,
   },
 
   {
@@ -335,7 +335,7 @@ export const slides = [
     cls: 'dark',
     section: '02 · Zátěž',
     tr: 'zoom',
-    sec: 40,
+    sec: 31,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Spike test · 10 → 300 → 10 uživatelů</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px;color:${C.onDark}">Náraz zvládnutý, přihlášení ne</h2>
@@ -349,7 +349,7 @@ export const slides = [
   <div data-step="1"><p class="display" style="font-size:96px;line-height:1;color:${C.plumLight}"><span data-count>27</span> %</p><p class="small muted" style="margin-top:6px">přihlášení skončilo timeoutem, CPU webu 163 %</p></div>
   <div data-step="2"><p class="display" style="font-size:96px;line-height:1;color:${C.onDark}">&lt; <span data-count>60</span> s</p><p class="small muted" style="margin-top:6px">zotavení na úroveň baseline</p></div>
 </div>`,
-    notes: `[UKÁZKA volitelně: záložka „Spike“.] Ve spiku skočí uživatelé za deset sekund z deseti na tři sta. ==P95 na serveru vyskočí z pěti milisekund na 491==, protože skoro tři sta lidí se naráz přihlašuje a ==přihlášení trvá místo padesáti milisekund sedm set==. [KLIK] Procesor vyskočil na 163 procent a ==27 procent přihlášení skončilo timeoutem==. [KLIK] Zotavení je ale rychlé – ==do minuty je odezva zpátky na baseline==.`,
+    notes: `Ve spiku skočí uživatelé za deset sekund na tři sta a ==všichni se naráz přihlašují==. [KLIK] Přihlášení trvá ==místo padesáti milisekund sedm set==, procesor je na 163 procentech a ==čtvrtina přihlášení skončí timeoutem==. [KLIK] Ale ==do minuty je odezva zpátky==.`,
   },
 
   {
@@ -367,7 +367,7 @@ export const slides = [
     cls: 'paper',
     section: '03 · Fuzzing',
     tr: 'slide',
-    sec: 40,
+    sec: 31,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">RESTler 9.3 · konfigurace</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Pokrytí z 9 na 19 operací z 21</h2>
@@ -381,7 +381,7 @@ export const slides = [
   <tr><td>registrace podruhé 409</td><td>create_once</td></tr>
   <tr><td>limit=0 → 400</td><td>vlastní slovník hodnot</td></tr>
 </table>`,
-    notes: `Fuzzing jsem dělal ==RESTlerem od Microsoftu==: z popisu API si vygeneruje gramatiku a skládá posloupnosti požadavků s nesmyslnými daty. ==První test pokryl jen 9 z 21 operací== – a chyba nebyla v API, ale v tom, jak jsem ho RESTleru popsal. Nepoznal třeba, že product_id patří do parametru productId, sám se odhlásil a pak dostával samá 401. ==Po úpravách konfigurace 19 z 21==, zbylé dvě jsem vyřadil záměrně.`,
+    notes: `RESTler od Microsoftu si z OpenAPI vygeneruje gramatiku a skládá posloupnosti požadavků s nesmyslnými daty. ==První test pokryl jen 9 z 21 operací==, chyba byla v mém popisu, ne v API. Po doplnění slovníku a závislostí ==19 z 21==, dvě jsem vyřadil záměrně.`,
   },
 
   {
@@ -389,7 +389,7 @@ export const slides = [
     cls: 'paper',
     section: '03 · Fuzzing',
     tr: 'slide',
-    sec: 40,
+    sec: 31,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Průběh fuzzingu · 7. 12., 30 minut</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">10 140 požadavků, žádná 5xx</h2>
@@ -402,7 +402,7 @@ export const slides = [
   <p class="n">4 nálezy RESTleru</p>
   <p class="small" style="margin-top:14px">…/products/1<b>?injected_query_string=123</b> vrací 200. API ignoruje neznámé parametry: návrhové rozhodnutí, ne chyba.</p>
 </div>`,
-    notes: `[UKÁZKA volitelně: záložka „Fuzzing“.] ==Třicet minut, přes deset tisíc požadavků, ani jedna odpověď 5xx.== Nejvíc 400, protože RESTler data rozbíjí, a 422, když objednával produkt, který sám smazal. ==4xx je očekávané odmítnutí nesmyslu, 5xx by byla chyba implementace== – na dashboardu jsou ve dvou grafech. [KLIK] RESTler nahlásil čtyři nálezy, všechny stejné: ==neznámý parametr za ID API ignoruje== a vrátí 200. To je návrhové rozhodnutí, ne chyba.`,
+    notes: `==Třicet minut, deset tisíc požadavků, ani jedna 5xx.== Většina odpovědí jsou 400, protože RESTler data rozbíjí, a ==to je správné odmítnutí, ne chyba==. [KLIK] Jeho čtyři nálezy jsou stejné: ==API ignoruje neznámý parametr v URL==. To je návrhové rozhodnutí, ne chyba.`,
   },
 
   {
@@ -410,7 +410,7 @@ export const slides = [
     cls: 'paper',
     section: '03 · Fuzzing',
     tr: 'slide',
-    sec: 100,
+    sec: 98,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Nalezené chyby a reprodukce</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Dvě chyby, o kterých jsem nevěděl</h2>
@@ -426,7 +426,7 @@ export const slides = [
   <p class="small" style="margin-top:20px">Soubor je v namespace a chybí <b>use PDOException</b>. Při chybě DB se neprovede rollback, klient dostane 500.</p>
 </div>
 <p class="body" data-step="2" style="left:128px;top:850px;width:1664px">K tomu výkon: <b>strop 150 uživatelů</b> · <b>hromadné přihlášení</b> · <b>N+1</b> u výpisu objednávek.</p>`,
-    notes: `Teď co testy opravdu našly. ==Fuzzing jsem poprvé ukončil po dvaceti minutách a kontrola pak ukázala deset objednávek bez jediné položky.== Po plném běhu nula – protože ==RESTler na konci po sobě uklidí a chybu tím zakryl==. Příčina: položky mají na produkt kaskádové mazání. Ukážu to. [UKÁZKA ve Swaggeru a terminálu: 1) dodavatel@test.cz → POST /products {"name":"Demo pizza","price":150}; 2) zakaznik@test.cz → POST /orders s tímto produktem; 3) Get-Content tools\\consistency.sql | docker compose exec -T db mariadb -uroot -proot foodapp → 0; 4) dodavatel → DELETE /products/{id}; 5) znovu consistency.sql → 1.] Produkt, objednávka, kontrola nula. Smažu produkt – ==API vrátí 204, jako by bylo vše v pořádku== – a kontrola říká jedna: ==objednávka za sto padesát korun bez položek==. [KLIK] Druhou chybu jsem našel čtením kódu: ==catch na PDOException v modelu objednávky nic nechytí==, protože chybí import. Při chybě DB se neprovede rollback a uživatel dostane 500. [KLIK] K tomu výkonové problémy, o kterých už padla řeč.`,
+    notes: `Skutečnou chybu našla až ==kontrola dat: po přerušeném fuzzingu deset objednávek bez položek==. Po plném běhu nula, protože ==RESTler po sobě uklidil==. Příčina je kaskádové mazání, ukážu to. [UKÁZKA asi 45 s, produkt a objednávka jsou připravené předem: 1) v terminálu consistency.sql → 0; 2) Swagger jako dodavatel: DELETE /products/{id} → 204; 3) znovu consistency.sql → 1.] Kontrola nula. Smažu produkt, ==API vrátí 204==, a kontrola jedna: ==objednávka za sto padesát korun bez položek==. [KLIK] Druhou chybu jsem našel v kódu: ==catch na PDOException nic nechytí==, chybí import, takže se neprovede rollback. [KLIK] K tomu tři výkonové problémy z předchozí části.`,
   },
 
   {
@@ -434,7 +434,7 @@ export const slides = [
     cls: 'dark',
     section: 'Závěr',
     tr: 'slide',
-    sec: 40,
+    sec: 29,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Jak monitoring pomohl</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px;color:${C.onDark}">Bez monitoringu bych viděl jen „je to pomalé“</h2>
@@ -442,7 +442,7 @@ export const slides = [
 <div class="panel" style="left:984px;top:330px;width:808px;height:230px"><p class="n">procesy vs. CPU → příčina</p><p class="small" style="margin-top:12px">150/150 procesů při 38 % CPU: přidávat výkon by nepomohlo.</p></div>
 <div class="panel" style="left:128px;top:590px;width:808px;height:230px"><p class="n">trace_id → konkrétní požadavek</p><p class="small" style="margin-top:12px">Chyba z k6 nebo z API se dohledá v Discover i s jejími SQL dotazy a logem.</p></div>
 <div class="panel" data-step="1" style="left:984px;top:590px;width:808px;height:230px"><p class="n" style="color:${C.plumLight}">slepé místo: fronta</p><p class="small" style="margin-top:12px">Timeouty ve frontě Apache server nevidí. Měřit se musí aplikace, webový server i klient.</p></div>`,
-    notes: `==Monitoring mi neřekl jen že, ale proč.== Spany SQL ukázaly N+1 dřív, než se projevil na odezvě. Procesy Apache proti procesoru ukázaly, že ==přidávat výkon by nepomohlo==. A trace_id vedlo od chyby v k6 až ke konkrétnímu požadavku. [KLIK] Ale ==frontu před aplikací monitoring neviděl==. Proto se musí ==měřit aplikace, webový server i klient==.`,
+    notes: `==Monitoring neřekl jen že, ale proč==: spany SQL ukázaly N+1, procesy proti procesoru ukázaly, že ==víc výkonu by nepomohlo==, a trace_id vedlo ke konkrétnímu požadavku. [KLIK] ==Frontu před aplikací ale neviděl==, proto se musí měřit ==server i klient==.`,
   },
 
   {
@@ -450,7 +450,7 @@ export const slides = [
     cls: 'paper',
     section: 'Závěr',
     tr: 'slide',
-    sec: 40,
+    sec: 27,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Limity testování a návrhy na zlepšení</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Čemu z čísel věřit a co opravit</h2>
@@ -468,7 +468,7 @@ export const slides = [
   <tr><td>4</td><td>položky objednávek jedním dotazem (54 → 3)</td></tr>
   <tr><td>5</td><td>rate limiting přihlášení, obnova tokenu</td></tr>
 </table>`,
-    notes: `Limity: ==všechno běželo na jednom notebooku==, takže absolutní čísla nejsou produkční, ale ==poměry a bod zlomu ano==. Strop sto padesáti je vlastnost výchozího Apache a třicet minut fuzzingu nepokryje všechno. [KLIK] Opravil bych ==nejdřív obě chyby v kódu==: místo kaskády omezení nebo soft delete a doplnit import. Pak ==Apache v režimu event s PHP-FPM== a položky objednávek jedním dotazem.`,
+    notes: `Limity: ==vše běželo na jednom notebooku==, takže platí poměry a bod zlomu, ne absolutní čísla. [KLIK] Opravil bych ==nejdřív obě chyby v kódu==, pak ==Apache v režimu event s PHP-FPM== a položky objednávek jedním dotazem.`,
   },
 
   {
@@ -476,7 +476,7 @@ export const slides = [
     cls: 'dark',
     head: false,
     tr: 'zoom',
-    sec: 25,
+    sec: 22,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Závěr</p>
 <h1 class="display" data-split style="left:124px;top:220px;width:1664px;font-size:110px;line-height:1.05">Aplikace drží. Server a&nbsp;data ne.</h1>
@@ -487,6 +487,6 @@ export const slides = [
   <div><p class="display amber" style="font-size:80px;line-height:1"><span data-count>3</span> strany</p><p class="small muted" style="margin-top:8px">měření: aplikace, server, klient</p></div>
 </div>
 <p class="italic" style="left:128px;top:880px;width:1664px;font-size:56px;color:${C.onDark}">Děkuji za pozornost. Otázky?</p>`,
-    notes: `Shrnuto: ==aplikace ani jednou nespadla – nula odpovědí 5xx ve všech scénářích i ve fuzzingu==. Její limity jsou jinde: v konfiguraci serveru, který při sto padesáti uživatelích přestane přijímat další, a v integritě dat. A z monitoringu si odnáším hlavně to, že ==jedna strana nestačí==. Děkuju za pozornost, rád odpovím na otázky.`,
+    notes: `Shrnuto: ==nula odpovědí 5xx ve všech testech==, limity jsou v konfiguraci serveru a v integritě dat. A z monitoringu si odnáším, že ==jedna strana nestačí==. Děkuju, rád odpovím na otázky.`,
   },
 ];

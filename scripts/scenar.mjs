@@ -9,7 +9,7 @@ const mmss = (s) => `${Math.floor(s / 60)}:${pad(s % 60)}`;
 
 
 const total = slides.reduce((a, s) => a + s.sec, 0);
-const words = slides.reduce((a, s) => a + s.notes.replace(/==/g, '').split(/\s+/).length, 0);
+const words = slides.reduce((a, s) => a + s.notes.replace(/\[[^\]]*\]/g, ' ').replace(/==/g, '').split(/\s+/).filter(Boolean).length, 0);
 let t = 0;
 let md = `# Délicious pod zátěží: text k přednesu
 
@@ -17,7 +17,7 @@ Tučně jsou klíčové věty. Verze k tisku: SCENAR.pdf.
 
 2. samostatná práce KIV/PTE (Pokročilé testování), ZČU FAV · Oldřich Jan Švehla · prezentace 16. 12. 2026
 
-Plánovaná délka **${mmss(total)}** (${words} slov; čas je odhadnutý podle zkoušky nanečisto, asi 80 slov za minutu včetně pauz a kliků).
+Plánovaná délka **${mmss(total)}** (${words} vyslovených slov; čas počítá s klidným tempem 90 slov za minutu, 2 s na každý klik a s oběma živými ukázkami (Kibana 40 s, Swagger 45 s)).
 \`[KLIK]\` znamená posun na další krok (šipka → nebo mezerník).
 V prezentaci otevře klávesa **P** režim řečníka s tímto textem, časovačem a náhledem dalšího kroku.
 

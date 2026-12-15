@@ -1,6 +1,6 @@
 # Délicious pod zátěží
 
-Prezentace 2. samostatné práce z předmětu **KIV/PTE – Pokročilé testování** (ZČU FAV): monitoring s OpenTelemetry, zátěžové testy v k6 a fuzzing REST API RESTlerem nad webovou aplikací Délicious (semestrální práce z KIV/WEB). Prezentace 16. 12. 2026, plán **12:40 min**, 19 slidů.
+Prezentace 2. samostatné práce z předmětu **KIV/PTE – Pokročilé testování** (ZČU FAV): monitoring s OpenTelemetry, zátěžové testy v k6 a fuzzing REST API RESTlerem nad webovou aplikací Délicious (semestrální práce z KIV/WEB). Prezentace 16. 12. 2026, plán **10:30 min** (dvě živé ukázky započítané), 19 slidů.
 
 Autor: Oldřich Jan Švehla.
 
