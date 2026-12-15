@@ -1,9 +1,12 @@
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource/ibm-plex-mono/600.css';
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '@fontsource/jetbrains-mono/600.css';
 import './style.css';
 import { slides } from './slides.js';
+import { typo, typoDom } from './typo.js';
 
 const TOTAL = slides.length;
 const pad = (n) => String(n).padStart(2, '0');
@@ -34,9 +37,9 @@ function splitWords(el) {
     [...node.childNodes].forEach((child) => {
       if (child.nodeType === Node.TEXT_NODE) {
         const frag = document.createDocumentFragment();
-        child.textContent.split(/(\s+)/).forEach((part) => {
+        child.textContent.split(/([ \t\n\r]+)/).forEach((part) => {
           if (!part) return;
-          if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(' '));
+          if (/^[ \t\n\r]+$/.test(part)) return frag.appendChild(document.createTextNode(' '));
           const w = document.createElement('span');
           w.className = 'w';
           w.style.setProperty('--i', i++);
@@ -55,7 +58,7 @@ function splitWords(el) {
 // čísla, která se „načítají“ od nuly (data-count)
 const fmt = (v, dec) => {
   const [int, frac] = v.toFixed(dec).split('.');
-  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
   return frac ? `${grouped},${frac}` : grouped;
 };
 function prepCount(el) {
@@ -95,6 +98,7 @@ function buildSlide(s, i) {
   sec.setAttribute('aria-roledescription', 'slide');
   sec.setAttribute('aria-label', `${i + 1} / ${TOTAL}`);
   sec.innerHTML = s.html + headHTML(s, i);
+  typoDom(sec);
   sec.querySelectorAll('[data-split]').forEach(splitWords);
   sec.querySelectorAll('[data-count]').forEach(prepCount);
   const steps = [...sec.querySelectorAll('[data-step]')].map((e) => +e.dataset.step);
@@ -166,7 +170,7 @@ function show(stage, idx, step, { animate = true } = {}) {
 }
 
 function notesHTML(text) {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[KLIK\]/g, '<span class="klik">KLIK</span>')
+  return typo(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[KLIK\]/g, '<span class="klik">KLIK</span>')
     .replace(/==(.+?)==/g, '<mark class="hl">$1</mark>');
 }
 
@@ -320,7 +324,7 @@ function presenter() {
     if (!t0) return;
     const s = Math.floor((Date.now() - t0) / 1000);
     timer.textContent = `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
-    timer.classList.toggle('over', s > 600);
+    timer.classList.toggle('over', s > 15 * 60); // zadání: 10–15 minut
   }, 250);
 
   listeners.push((i, st) => {

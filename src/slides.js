@@ -5,20 +5,20 @@
 // Všechna čísla pocházejí z měření 6.–7. 12. 2026 (k6/results, VYSLEDKY.md v repozitáři semestrálky).
 
 const C = {
-  ink: '#1E293B',
-  paper: '#F8FAFC',
-  teal: '#1E40AF',
-  tealSoft: '#DBEAFE',
-  plum: '#DC2626',
-  plumSoft: '#FEE2E2',
-  plumLight: '#F87171',
-  amber: '#F97316',
-  line: '#E2E8F0',
-  muted: '#64748B',
-  onDark: '#F1F5F9',
-  onDarkMuted: '#94A3B8',
+  ink: '#1C1B19',
+  paper: '#F4F1EA',
+  teal: '#3A4D39',
+  tealSoft: '#E2E5D9',
+  plum: '#b03c0b',
+  plumSoft: '#F1DDD0',
+  plumLight: '#E8794A',
+  amber: '#EFEAE0',
+  line: '#D6D0C3',
+  muted: '#5e594f',
+  onDark: '#EFEAE0',
+  onDarkMuted: '#A9A294',
 };
-const MONO = `font-family="IBM Plex Mono, monospace"`;
+const MONO = `font-family="JetBrains Mono, monospace"`;
 
 // --- data z měření -----------------------------------------------------------
 
@@ -40,7 +40,7 @@ const spikeBars = spikeVals
     const h = Math.max(v * (300 / 500), 4);
     const x = 40 + i * 70;
     const hot = v > 40;
-    return `<rect x="${x}" y="${330 - h}" width="48" height="${h}" rx="4" fill="${hot ? C.plumLight : C.amber}"/>` +
+    return `<rect x="${x}" y="${330 - h}" width="48" height="${h}" rx="0" fill="${hot ? C.plumLight : C.amber}"/>` +
       `<text x="${x + 24}" y="${322 - h}" text-anchor="middle" fill="${hot ? C.plumLight : C.onDarkMuted}" font-size="19" ${MONO}>${v >= 10 ? Math.round(v) : String(v).replace('.', ',')}</text>`;
   })
   .join('');
@@ -53,20 +53,20 @@ const codeBars = codes
     const w = (n / 6178) * 560;
     const col = c.startsWith('2') ? C.teal : c === '5xx' ? C.plum : C.muted;
     return `<text x="0" y="${y + 27}" fill="${C.ink}" font-size="21" font-weight="600" ${MONO}>${c}</text>` +
-      (w > 0 ? `<rect x="70" y="${y + 6}" width="${w.toFixed(0)}" height="28" rx="4" fill="${col}"/>` : '') +
+      (w > 0 ? `<rect x="70" y="${y + 6}" width="${w.toFixed(0)}" height="28" rx="0" fill="${col}"/>` : '') +
       `<text x="${(80 + w).toFixed(0)}" y="${y + 27}" fill="${c === '5xx' ? C.plum : C.ink}" font-size="20" ${c === '5xx' ? 'font-weight="700"' : ''} ${MONO}>${n.toLocaleString('cs-CZ').replace(/\s/g, ' ')}</text>`;
   })
   .join('');
 
 // předěl kapitoly
 const divider = (n, title, sub) => `
-<p class="display" aria-hidden="true" style="right:96px;top:150px;width:900px;text-align:right;font-size:560px;color:transparent;-webkit-text-stroke:3px rgba(249,115,22,.55);letter-spacing:-20px">${n}</p>
+<p class="display" aria-hidden="true" style="right:96px;top:150px;width:900px;text-align:right;font-size:560px;color:transparent;-webkit-text-stroke:2px rgba(232,121,74,.7);letter-spacing:-20px">${n}</p>
 <p class="kicker" style="left:128px;top:330px;width:900px">Část ${n} ze 03</p>
 <h1 class="display" data-split style="left:124px;top:390px;width:1300px;font-size:150px">${title}</h1>
 <p class="body muted" style="left:128px;top:${title.includes('<br>') ? 730 : 600}px;width:1000px">${sub}</p>`;
 
 const box = (x, y, w, h, title, sub, fill, stroke, txt = C.ink) => `
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${fill}" stroke="${stroke}" stroke-width="3"/>
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="0" fill="${fill}" stroke="${stroke}" stroke-width="1.5"/>
   <text x="${x + 24}" y="${y + 44}" fill="${txt}" font-size="28" font-weight="600" ${MONO}>${title}</text>
   ${sub.map((s, i) => `<text x="${x + 24}" y="${y + 82 + i * 30}" fill="${txt === C.ink ? C.muted : C.onDarkMuted}" font-size="21" ${MONO}>${s}</text>`).join('')}`;
 
@@ -82,7 +82,7 @@ export const slides = [
 <svg aria-label="Propustnost serveru roste s počtem uživatelů a od 150 uživatelů se zastaví" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080">
   <line x1="1060" y1="560" x2="1060" y2="968" stroke="${C.plumLight}" stroke-width="3" stroke-dasharray="10 9"/>
   <text x="1080" y="590" fill="${C.plumLight}" font-size="22" letter-spacing="1.5" ${MONO}>150 PROCESŮ APACHE</text>
-  <polyline class="draw" style="--len:2000" points="64,960 560,830 1060,700 1300,692 1600,688 1880,684" fill="none" stroke="${C.amber}" stroke-width="5" stroke-linejoin="round"/>
+  <polyline class="draw" style="--len:2000" points="64,960 560,830 1060,700 1300,692 1600,688 1880,684" fill="none" stroke="${C.plumLight}" stroke-width="4" stroke-linejoin="round"/>
   <g stroke="${C.onDarkMuted}" stroke-opacity=".6" stroke-width="2" fill="none">
     <polyline points="64,600 64,968 1880,968"/>
     <polyline points="56,614 64,600 72,614"/>
@@ -92,11 +92,12 @@ export const slides = [
   <text x="1880" y="952" text-anchor="end" fill="${C.onDarkMuted}" font-size="19" letter-spacing="1.5" ${MONO}>UŽIVATELÉ →</text>
   <text x="1880" y="670" text-anchor="end" fill="${C.amber}" font-size="22" letter-spacing="1.5" ${MONO}>~175 REQ/S A DÁL NIC</text>
 </svg>
-<div class="brand" style="left:128px;top:96px"><svg viewBox="0 0 16 16" aria-hidden="true"><defs><linearGradient id="cupg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#EA580C"/></linearGradient></defs><path fill="url(#cupg)" fill-rule="evenodd" d="M.5 6a.5.5 0 0 0-.488.608l1.652 7.434A2.5 2.5 0 0 0 4.104 16h5.792a2.5 2.5 0 0 0 2.44-1.958l.131-.59a3 3 0 0 0 1.3-5.854l.221-.99A.5.5 0 0 0 13.5 6H.5ZM13 12.5a2.010 2.010 0 0 1-.316-.025l.867-3.898A2.001 2.001 0 0 1 13 12.5Z"/><path fill="url(#cupg)" d="M4.4.8 4.2 1.1c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C3.1 2.9 3 2.4 3 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 4.4.8Zm3 0-.2.3c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C6.1 2.9 6 2.4 6 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 7.4.8Zm3 0-.2.3c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C9.1 2.9 9 2.4 9 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 10.4.8Z"/></svg><span>Délicious</span></div>
+<div class="brand" style="left:128px;top:96px"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#E8794A" fill-rule="evenodd" d="M.5 6a.5.5 0 0 0-.488.608l1.652 7.434A2.5 2.5 0 0 0 4.104 16h5.792a2.5 2.5 0 0 0 2.44-1.958l.131-.59a3 3 0 0 0 1.3-5.854l.221-.99A.5.5 0 0 0 13.5 6H.5ZM13 12.5a2.010 2.010 0 0 1-.316-.025l.867-3.898A2.001 2.001 0 0 1 13 12.5Z"/><path fill="#E8794A" d="M4.4.8 4.2 1.1c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C3.1 2.9 3 2.4 3 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 4.4.8Zm3 0-.2.3c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C6.1 2.9 6 2.4 6 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 7.4.8Zm3 0-.2.3c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C9.1 2.9 9 2.4 9 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 10.4.8Z"/></svg><span>Délicious</span></div>
+<p class="label right" style="left:992px;top:108px;width:800px">Protokol č. 2 · 19 listů · 12:40 min</p>
 <p class="kicker" style="left:128px;top:196px;width:1400px">2. samostatná práce · KIV/PTE Pokročilé testování · ZČU FAV</p>
-<h1 class="display" data-split style="left:122px;top:246px;width:1600px;font-size:150px">Délicious pod zátěží</h1>
-<p class="italic" style="left:128px;top:404px;width:1500px;font-size:60px;line-height:1.1"><span class="grad">monitoring, zátěž a fuzzing</span></p>
-<p class="body" style="left:128px;top:500px;width:900px;color:${C.onDarkMuted}">OpenTelemetry a Kibana, pět scénářů v k6 a RESTler nad vlastní webovou aplikací.</p>
+<h1 class="display" data-split style="left:120px;top:236px;width:1650px;font-size:184px">Délicious pod zátěží</h1>
+<p class="italic" style="left:128px;top:418px;width:1500px;font-size:70px;line-height:1.1"><span class="grad">monitoring, zátěž a fuzzing</span></p>
+<p class="body" style="left:128px;top:520px;width:860px;color:${C.onDarkMuted}">OpenTelemetry a Kibana, pět scénářů v k6 a RESTler nad vlastní webovou aplikací.</p>
 <p class="label" style="left:128px;top:990px;width:800px;color:${C.onDark}">Oldřich Jan Švehla</p>
 <p class="label right" style="left:992px;top:990px;width:800px">16. 12. 2026</p>`,
     notes: `[UKÁZKA: před začátkem běží docker compose up -d a v prohlížeči jsou otevřené záložky Load, Stress, Spike, Fuzzing a Swagger.] Dobrý den, jmenuju se Oldřich Jan Švehla. Ve druhé samostatné práci jsem testoval aplikaci, kterou znám zevnitř – ==svou semestrálku z KIV/WEB, rozvoz jídla Délicious==. Poslal jsem na ni ==skoro tři sta tisíc požadavků==, z toho přes deset tisíc z fuzzeru, který data schválně rozbíjí. Ukážu, kde se aplikace láme, co mi o tom řekl monitoring, a ==dvě chyby, o kterých jsem jako autor neměl tušení==.`,
@@ -111,13 +112,13 @@ export const slides = [
     html: `
 <div class="panel" style="left:128px;top:150px;width:808px;height:520px">
   <p class="n">01 · STABILITA</p>
-  <p class="title" style="font-size:56px;margin-top:14px">Aplikace nespadla ani jednou.</p>
+  <h2 class="title" style="font-size:56px;margin-top:14px">Aplikace nespadla ani jednou.</h2>
   <p class="display teal" style="font-size:150px;line-height:1;margin-top:40px"><span data-count>0</span>× 5xx</p>
   <p class="small" style="margin-top:30px">Ve všech pěti zátěžových scénářích i ve 30 minutách fuzzingu.</p>
 </div>
 <div class="panel" style="left:984px;top:150px;width:808px;height:520px">
   <p class="n">02 · LIMITY</p>
-  <p class="title plum" style="font-size:56px;margin-top:14px">Láme se jinde.</p>
+  <h2 class="title plum" style="font-size:56px;margin-top:14px">Láme se jinde.</h2>
   <p class="body" style="margin-top:40px"><b>Konfigurace serveru:</b> strop ~150 souběžných uživatelů, i když procesor má rezervu.</p>
   <p class="body" style="margin-top:24px"><b>Integrita dat:</b> smazání produktu potichu mění staré objednávky.</p>
 </div>
@@ -190,8 +191,8 @@ export const slides = [
   <text x="626" y="378" fill="${C.muted}" font-size="19" ${MONO}>SQL</text>
   ${box(0, 60, 300, 120, 'k6 2.3', ['generátor zátěže', '(Windows)'], C.ink, C.ink, C.onDark)}
   ${box(0, 260, 300, 120, 'RESTler 9.3', ['fuzzer REST API', '(kontejner)'], C.ink, C.ink, C.onDark)}
-  ${box(420, 120, 380, 200, 'web', ['Apache prefork, PHP 8.2', 'Délicious + REST API', 'instrumentace OTel', '2 CPU · 1 GB · 150 procesů'], '#FFFFFF', C.ink)}
-  ${box(420, 420, 380, 140, 'MariaDB 10.11', ['1 CPU · 512 MB', 'max 151 spojení'], '#FFFFFF', C.ink)}
+  ${box(420, 120, 380, 200, 'web', ['Apache prefork, PHP 8.2', 'Délicious + REST API', 'instrumentace OTel', '2 CPU · 1 GB · 150 procesů'], C.paper, C.ink)}
+  ${box(420, 420, 380, 140, 'MariaDB 10.11', ['1 CPU · 512 MB', 'max 151 spojení'], C.paper, C.ink)}
   ${box(920, 120, 340, 190, 'OTel Collector', ['contrib 0.145', 'příjem OTLP', '+ sběr metrik'], C.tealSoft, C.teal)}
   ${box(1360, 150, 304, 130, 'Elasticsearch', ['8.19 · traces,', 'logs, metrics'], C.tealSoft, C.teal)}
   ${box(1360, 400, 304, 130, 'Kibana 8.19', ['dashboard,', 'Discover'], C.tealSoft, C.teal)}
