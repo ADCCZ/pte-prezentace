@@ -22,12 +22,28 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 function headHTML(s, i) {
   if (s.head === false) return '';
   return `<div class="head">
-    <p class="l">Délicious pod zátěží · KIV/PTE</p>
-    <p class="c">${s.section || ''}</p>
+    <p class="l">Délicious pod zátěží</p>
+    <p class="c">${(s.section || '').replace(/^(\d+) · /, '<span class="num">$1</span>')}</p>
     <p class="r">${pad(i + 1)} / ${pad(TOTAL)}</p>
     <span class="rule"></span>
     <span class="bar" style="width:${((i + 1) / TOTAL) * 100}%"></span>
   </div>`;
+}
+
+// nadpisek: „Stress test · 6. 12. 12:28–12:49“ → téma kurzívou + technický detail za linkou
+function splitKicker(el) {
+  const [main, ...rest] = el.textContent.split(' · ');
+  el.textContent = '';
+  const m = document.createElement('span');
+  m.className = 'k-main';
+  m.textContent = main;
+  el.appendChild(m);
+  if (rest.length) {
+    const d = document.createElement('span');
+    d.className = 'k-sub';
+    d.textContent = rest.join(', ');
+    el.appendChild(d);
+  }
 }
 
 // nadpis rozdělený na slova (animace „zaostření“)
@@ -98,6 +114,7 @@ function buildSlide(s, i) {
   sec.setAttribute('aria-roledescription', 'slide');
   sec.setAttribute('aria-label', `${i + 1} / ${TOTAL}`);
   sec.innerHTML = s.html + headHTML(s, i);
+  sec.querySelectorAll('.kicker').forEach(splitKicker);
   typoDom(sec);
   sec.querySelectorAll('[data-split]').forEach(splitWords);
   sec.querySelectorAll('[data-count]').forEach(prepCount);

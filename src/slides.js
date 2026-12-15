@@ -111,13 +111,13 @@ export const slides = [
     sec: 25,
     html: `
 <div class="panel" style="left:128px;top:150px;width:808px;height:520px">
-  <p class="n">01 · STABILITA</p>
+  <p class="n">01  stabilita</p>
   <h2 class="title" style="font-size:56px;margin-top:14px">Aplikace nespadla ani jednou.</h2>
   <p class="display teal" style="font-size:150px;line-height:1;margin-top:40px"><span data-count>0</span>× 5xx</p>
   <p class="small" style="margin-top:30px">Ve všech pěti zátěžových scénářích i ve 30 minutách fuzzingu.</p>
 </div>
 <div class="panel" style="left:984px;top:150px;width:808px;height:520px">
-  <p class="n">02 · LIMITY</p>
+  <p class="n">02  limity</p>
   <h2 class="title plum" style="font-size:56px;margin-top:14px">Láme se jinde.</h2>
   <p class="body" style="margin-top:40px"><b>Konfigurace serveru:</b> strop ~150 souběžných uživatelů, i když procesor má rezervu.</p>
   <p class="body" style="margin-top:24px"><b>Integrita dat:</b> smazání produktu potichu mění staré objednávky.</p>
@@ -210,15 +210,15 @@ export const slides = [
 <p class="kicker" style="left:128px;top:150px;width:900px">Co se měří</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Trasy, logy a metriky v jednom dashboardu</h2>
 <div class="panel" style="left:128px;top:330px;width:530px;height:330px">
-  <p class="n">TRASY</p>
+  <p class="n">trasy</p>
   <p class="small" style="margin-top:16px">Každý HTTP požadavek je span (routa, metoda, kód, doba). Pod ním <b>span každého SQL dotazu</b> → počet dotazů na požadavek.</p>
 </div>
 <div class="panel" style="left:695px;top:330px;width:530px;height:330px">
-  <p class="n">LOGY</p>
+  <p class="n">logy</p>
   <p class="small" style="margin-top:16px">Chyby validace, neúspěšná přihlášení, objednávky, výjimky. Propojené s trasou přes <b>trace_id</b>.</p>
 </div>
 <div class="panel" style="left:1262px;top:330px;width:530px;height:330px">
-  <p class="n">METRIKY</p>
+  <p class="n">metriky</p>
   <p class="small" style="margin-top:16px">CPU a RAM kontejnerů, <b>obsazené procesy Apache</b>, spojení MariaDB, virtuální uživatelé k6.</p>
 </div>
 <p class="chip" style="left:128px;top:720px">Provoz · Výkonnost · Prostředky · Chybovost 4xx / 5xx · Průběh zátěže</p>
@@ -288,17 +288,17 @@ export const slides = [
 <p class="kicker" style="left:128px;top:150px;width:900px">Baseline a load · co ukázal monitoring</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Tři stopy ještě před stress testem</h2>
 <div class="panel" style="left:128px;top:320px;width:530px;height:360px">
-  <p class="n">01 · N+1</p>
+  <p class="n">01  N+1</p>
   <p class="display" style="font-size:110px;line-height:1;margin-top:20px"><span data-count>18</span>–<span data-count>23</span></p>
   <p class="small" style="margin-top:18px">SQL dotazů na jeden výpis objednávek. Ostatní endpointy 3.</p>
 </div>
 <div class="panel" style="left:695px;top:320px;width:530px;height:360px">
-  <p class="n">02 · PŘIHLÁŠENÍ</p>
+  <p class="n">02  přihlášení</p>
   <p class="display" style="font-size:110px;line-height:1;margin-top:20px"><span data-count>46</span> ms</p>
   <p class="small" style="margin-top:18px">bcrypt, dvacetkrát dražší než běžný požadavek.</p>
 </div>
 <div class="panel" style="left:1262px;top:320px;width:530px;height:360px">
-  <p class="n">03 · PROCESY APACHE</p>
+  <p class="n">03  procesy Apache</p>
   <p class="display plum" style="font-size:110px;line-height:1;margin-top:20px"><span data-count>53</span>/150</p>
   <p class="small" style="margin-top:18px">obsazených při 50 VU, přitom CPU webu jen 5–17 %.</p>
 </div>
@@ -395,11 +395,11 @@ export const slides = [
 <h2 class="title" style="left:128px;top:196px;width:1664px">10 140 požadavků, žádná 5xx</h2>
 <svg aria-label="Odpovědi API během fuzzingu: 400 šest tisíc stokrát, 200, 201, 422, 404, 403, 401, 414, 204 a chyba serveru 5xx nula" style="left:128px;top:320px" width="900" height="450" viewBox="0 0 900 450">${codeBars}</svg>
 <div class="panel" style="left:1100px;top:320px;width:692px;height:200px">
-  <p class="n">4XX = ODMÍTNUTÍ NESMYSLU</p>
+  <p class="n">4xx = odmítnutí nesmyslu</p>
   <p class="small" style="margin-top:14px">Rozbitá data, neexistující produkt, cizí objednávka. Očekávané odpovědi.</p>
 </div>
 <div class="panel" data-step="1" style="left:1100px;top:550px;width:692px;height:220px">
-  <p class="n">4 NÁLEZY RESTLERU</p>
+  <p class="n">4 nálezy RESTleru</p>
   <p class="small" style="margin-top:14px">…/products/1<b>?injected_query_string=123</b> vrací 200. API ignoruje neznámé parametry: návrhové rozhodnutí, ne chyba.</p>
 </div>`,
     notes: `[UKÁZKA volitelně: záložka „Fuzzing“.] ==Třicet minut, přes deset tisíc požadavků, ani jedna odpověď 5xx.== Nejvíc 400, protože RESTler data rozbíjí, a 422, když objednával produkt, který sám smazal. ==4xx je očekávané odmítnutí nesmyslu, 5xx by byla chyba implementace== – na dashboardu jsou ve dvou grafech. [KLIK] RESTler nahlásil čtyři nálezy, všechny stejné: ==neznámý parametr za ID API ignoruje== a vrátí 200. To je návrhové rozhodnutí, ne chyba.`,
@@ -415,13 +415,13 @@ export const slides = [
 <p class="kicker" style="left:128px;top:150px;width:900px">Nalezené chyby a reprodukce</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Dvě chyby, o kterých jsem nevěděl</h2>
 <div class="panel" style="left:128px;top:320px;width:808px;height:470px">
-  <p class="n plum">FAIL · FUZZING + KONTROLA DAT</p>
+  <p class="n plum">fail: fuzzing + kontrola dat</p>
   <p class="title" style="font-size:44px;margin-top:14px">Smazání produktu vymaže položky starých objednávek</p>
   <p class="small" style="margin-top:20px">Cizí klíč <b>ON DELETE CASCADE</b>. Přerušený fuzzing: 10 objednávek bez položek. Plný běh: 0, protože úklid RESTleru je smazal.</p>
   <p class="chip" style="margin-top:22px">produkt → objednávka → DELETE 204 → 150 Kč, items: []</p>
 </div>
 <div class="panel" data-step="1" style="left:984px;top:320px;width:808px;height:470px">
-  <p class="n plum">FAIL · ČTENÍ KÓDU</p>
+  <p class="n plum">fail: čtení kódu</p>
   <p class="title" style="font-size:44px;margin-top:14px">catch (PDOException) v modelu Order nic nechytí</p>
   <p class="small" style="margin-top:20px">Soubor je v namespace a chybí <b>use PDOException</b>. Při chybě DB se neprovede rollback, klient dostane 500.</p>
 </div>
@@ -438,10 +438,10 @@ export const slides = [
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Jak monitoring pomohl</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px;color:${C.onDark}">Bez monitoringu bych viděl jen „je to pomalé“</h2>
-<div class="panel" style="left:128px;top:330px;width:808px;height:230px"><p class="n">SPANY SQL → N+1</p><p class="small" style="margin-top:12px">18–23 dotazů na výpis objednávek už při 5 uživatelích, dřív než se to projevilo na odezvě.</p></div>
-<div class="panel" style="left:984px;top:330px;width:808px;height:230px"><p class="n">PROCESY VS. CPU → PŘÍČINA</p><p class="small" style="margin-top:12px">150/150 procesů při 38 % CPU: přidávat výkon by nepomohlo.</p></div>
-<div class="panel" style="left:128px;top:590px;width:808px;height:230px"><p class="n">TRACE_ID → KONKRÉTNÍ POŽADAVEK</p><p class="small" style="margin-top:12px">Chyba z k6 nebo z API se dohledá v Discover i s jejími SQL dotazy a logem.</p></div>
-<div class="panel" data-step="1" style="left:984px;top:590px;width:808px;height:230px"><p class="n" style="color:${C.plumLight}">SLEPÉ MÍSTO: FRONTA</p><p class="small" style="margin-top:12px">Timeouty ve frontě Apache server nevidí. Měřit se musí aplikace, webový server i klient.</p></div>`,
+<div class="panel" style="left:128px;top:330px;width:808px;height:230px"><p class="n">spany SQL → N+1</p><p class="small" style="margin-top:12px">18–23 dotazů na výpis objednávek už při 5 uživatelích, dřív než se to projevilo na odezvě.</p></div>
+<div class="panel" style="left:984px;top:330px;width:808px;height:230px"><p class="n">procesy vs. CPU → příčina</p><p class="small" style="margin-top:12px">150/150 procesů při 38 % CPU: přidávat výkon by nepomohlo.</p></div>
+<div class="panel" style="left:128px;top:590px;width:808px;height:230px"><p class="n">trace_id → konkrétní požadavek</p><p class="small" style="margin-top:12px">Chyba z k6 nebo z API se dohledá v Discover i s jejími SQL dotazy a logem.</p></div>
+<div class="panel" data-step="1" style="left:984px;top:590px;width:808px;height:230px"><p class="n" style="color:${C.plumLight}">slepé místo: fronta</p><p class="small" style="margin-top:12px">Timeouty ve frontě Apache server nevidí. Měřit se musí aplikace, webový server i klient.</p></div>`,
     notes: `==Monitoring mi neřekl jen že, ale proč.== Spany SQL ukázaly N+1 dřív, než se projevil na odezvě. Procesy Apache proti procesoru ukázaly, že ==přidávat výkon by nepomohlo==. A trace_id vedlo od chyby v k6 až ke konkrétnímu požadavku. [KLIK] Ale ==frontu před aplikací monitoring neviděl==. Proto se musí ==měřit aplikace, webový server i klient==.`,
   },
 
@@ -455,7 +455,7 @@ export const slides = [
 <p class="kicker" style="left:128px;top:150px;width:900px">Limity testování a návrhy na zlepšení</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Čemu z čísel věřit a co opravit</h2>
 <div class="panel" style="left:128px;top:320px;width:700px;height:520px">
-  <p class="n">LIMITY</p>
+  <p class="n">limity</p>
   <p class="small" style="margin-top:16px"><b>Jeden notebook:</b> k6, aplikace i Elasticsearch (2,8 GB RAM) sdílejí stroj. Absolutní čísla nejsou produkční, poměry a bod zlomu ano.</p>
   <p class="small" style="margin-top:16px"><b>Výchozí Apache:</b> strop 150 je vlastnost konfigurace.</p>
   <p class="small" style="margin-top:16px"><b>Rozsah:</b> syntetický provoz, fuzzing 30 min, soak 60 min.</p>

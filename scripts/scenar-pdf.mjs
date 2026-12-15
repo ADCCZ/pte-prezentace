@@ -81,7 +81,7 @@ const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
 
   /* titulní blok */
   .cover { background: var(--navy); color: #EFEAE0; padding: 18mm 14mm 12mm; margin-bottom: 9mm; }
-  .eyebrow { font: 500 8.4pt/1.3 'JetBrains Mono', monospace; letter-spacing: 1.2pt; text-transform: uppercase; color: var(--teal); margin-bottom: 4pt; }
+  .eyebrow { font: italic 400 14pt/1.1 'Instrument Serif', serif; color: var(--plum); margin-bottom: 3pt; }
   .cover .eyebrow { color: var(--amber); }
   .cover h1 { font-size: 30pt; line-height: 1.02; font-weight: 650; letter-spacing: -0.6pt; }
   .cover .sub { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 17pt; color: var(--amber); margin-top: 3pt; }
