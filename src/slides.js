@@ -5,18 +5,18 @@
 // Všechna čísla pocházejí z měření 6.–7. 12. 2026 (k6/results, VYSLEDKY.md v repozitáři semestrálky).
 
 const C = {
-  ink: '#16202E',
-  paper: '#F4F1E8',
-  teal: '#0B7A75',
-  tealSoft: '#D7E9E5',
-  plum: '#B0306A',
-  plumSoft: '#F1D9E2',
-  plumLight: '#F28DB6',
-  amber: '#F2B33D',
-  line: '#D9D4C6',
-  muted: '#6B6A63',
-  onDark: '#EDE9DF',
-  onDarkMuted: '#9AA3B2',
+  ink: '#1E293B',
+  paper: '#F8FAFC',
+  teal: '#1E40AF',
+  tealSoft: '#DBEAFE',
+  plum: '#DC2626',
+  plumSoft: '#FEE2E2',
+  plumLight: '#F87171',
+  amber: '#F97316',
+  line: '#E2E8F0',
+  muted: '#64748B',
+  onDark: '#F1F5F9',
+  onDarkMuted: '#94A3B8',
 };
 const MONO = `font-family="IBM Plex Mono, monospace"`;
 
@@ -60,7 +60,7 @@ const codeBars = codes
 
 // předěl kapitoly
 const divider = (n, title, sub) => `
-<p class="display" aria-hidden="true" style="right:96px;top:150px;width:900px;text-align:right;font-size:560px;color:transparent;-webkit-text-stroke:3px rgba(242,179,61,.55);letter-spacing:-20px">${n}</p>
+<p class="display" aria-hidden="true" style="right:96px;top:150px;width:900px;text-align:right;font-size:560px;color:transparent;-webkit-text-stroke:3px rgba(249,115,22,.55);letter-spacing:-20px">${n}</p>
 <p class="kicker" style="left:128px;top:330px;width:900px">Část ${n} ze 03</p>
 <h1 class="display" data-split style="left:124px;top:390px;width:1300px;font-size:150px">${title}</h1>
 <p class="body muted" style="left:128px;top:${title.includes('<br>') ? 730 : 600}px;width:1000px">${sub}</p>`;
@@ -92,10 +92,11 @@ export const slides = [
   <text x="1880" y="952" text-anchor="end" fill="${C.onDarkMuted}" font-size="19" letter-spacing="1.5" ${MONO}>UŽIVATELÉ →</text>
   <text x="1880" y="670" text-anchor="end" fill="${C.amber}" font-size="22" letter-spacing="1.5" ${MONO}>~175 REQ/S A DÁL NIC</text>
 </svg>
-<p class="kicker" style="left:128px;top:112px;width:1400px">2. samostatná práce · KIV/PTE Pokročilé testování · ZČU FAV</p>
-<h1 class="display" data-split style="left:122px;top:170px;width:1500px;font-size:168px">Délicious pod zátěží</h1>
-<p class="italic amber" style="left:128px;top:352px;width:1500px;font-size:80px;line-height:1.1">monitoring, zátěž a fuzzing</p>
-<p class="body" style="left:128px;top:480px;width:900px;color:${C.onDarkMuted}">OpenTelemetry a Kibana, pět scénářů v k6 a RESTler nad vlastní webovou aplikací.</p>
+<div class="brand" style="left:128px;top:96px"><svg viewBox="0 0 16 16" aria-hidden="true"><defs><linearGradient id="cupg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#EA580C"/></linearGradient></defs><path fill="url(#cupg)" fill-rule="evenodd" d="M.5 6a.5.5 0 0 0-.488.608l1.652 7.434A2.5 2.5 0 0 0 4.104 16h5.792a2.5 2.5 0 0 0 2.44-1.958l.131-.59a3 3 0 0 0 1.3-5.854l.221-.99A.5.5 0 0 0 13.5 6H.5ZM13 12.5a2.010 2.010 0 0 1-.316-.025l.867-3.898A2.001 2.001 0 0 1 13 12.5Z"/><path fill="url(#cupg)" d="M4.4.8 4.2 1.1c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C3.1 2.9 3 2.4 3 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 4.4.8Zm3 0-.2.3c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C6.1 2.9 6 2.4 6 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 7.4.8Zm3 0-.2.3c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C9.1 2.9 9 2.4 9 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 10.4.8Z"/></svg><span>Délicious</span></div>
+<p class="kicker" style="left:128px;top:196px;width:1400px">2. samostatná práce · KIV/PTE Pokročilé testování · ZČU FAV</p>
+<h1 class="display" data-split style="left:122px;top:246px;width:1600px;font-size:150px">Délicious pod zátěží</h1>
+<p class="italic" style="left:128px;top:404px;width:1500px;font-size:60px;line-height:1.1"><span class="grad">monitoring, zátěž a fuzzing</span></p>
+<p class="body" style="left:128px;top:500px;width:900px;color:${C.onDarkMuted}">OpenTelemetry a Kibana, pět scénářů v k6 a RESTler nad vlastní webovou aplikací.</p>
 <p class="label" style="left:128px;top:990px;width:800px;color:${C.onDark}">Oldřich Jan Švehla</p>
 <p class="label right" style="left:992px;top:990px;width:800px">16. 12. 2026</p>`,
     notes: `[UKÁZKA: před začátkem běží docker compose up -d a v prohlížeči jsou otevřené záložky Load, Stress, Spike, Fuzzing a Swagger.] Dobrý den, jmenuju se Oldřich Jan Švehla. Ve druhé samostatné práci jsem testoval aplikaci, kterou znám zevnitř – ==svou semestrálku z KIV/WEB, rozvoz jídla Délicious==. Poslal jsem na ni ==skoro tři sta tisíc požadavků==, z toho přes deset tisíc z fuzzeru, který data schválně rozbíjí. Ukážu, kde se aplikace láme, co mi o tom řekl monitoring, a ==dvě chyby, o kterých jsem jako autor neměl tušení==.`,
@@ -189,8 +190,8 @@ export const slides = [
   <text x="626" y="378" fill="${C.muted}" font-size="19" ${MONO}>SQL</text>
   ${box(0, 60, 300, 120, 'k6 2.3', ['generátor zátěže', '(Windows)'], C.ink, C.ink, C.onDark)}
   ${box(0, 260, 300, 120, 'RESTler 9.3', ['fuzzer REST API', '(kontejner)'], C.ink, C.ink, C.onDark)}
-  ${box(420, 120, 380, 200, 'web', ['Apache prefork, PHP 8.2', 'Délicious + REST API', 'instrumentace OTel', '2 CPU · 1 GB · 150 procesů'], '#FFFDF8', C.ink)}
-  ${box(420, 420, 380, 140, 'MariaDB 10.11', ['1 CPU · 512 MB', 'max 151 spojení'], '#FFFDF8', C.ink)}
+  ${box(420, 120, 380, 200, 'web', ['Apache prefork, PHP 8.2', 'Délicious + REST API', 'instrumentace OTel', '2 CPU · 1 GB · 150 procesů'], '#FFFFFF', C.ink)}
+  ${box(420, 420, 380, 140, 'MariaDB 10.11', ['1 CPU · 512 MB', 'max 151 spojení'], '#FFFFFF', C.ink)}
   ${box(920, 120, 340, 190, 'OTel Collector', ['contrib 0.145', 'příjem OTLP', '+ sběr metrik'], C.tealSoft, C.teal)}
   ${box(1360, 150, 304, 130, 'Elasticsearch', ['8.19 · traces,', 'logs, metrics'], C.tealSoft, C.teal)}
   ${box(1360, 400, 304, 130, 'Kibana 8.19', ['dashboard,', 'Discover'], C.tealSoft, C.teal)}

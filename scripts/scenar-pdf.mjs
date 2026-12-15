@@ -64,30 +64,27 @@ const sections = slides
 const font = (pkg, f) => pathToFileURL(join(root, 'node_modules', pkg, f)).href;
 const study = readFileSync(join(root, 'scripts', 'priprava.html'), 'utf8');
 const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
-<link rel="stylesheet" href="${font('@fontsource-variable/fraunces', 'full.css')}">
-<link rel="stylesheet" href="${font('@fontsource-variable/fraunces', 'full-italic.css')}">
-<link rel="stylesheet" href="${font('@fontsource/ibm-plex-sans', '400.css')}">
-<link rel="stylesheet" href="${font('@fontsource/ibm-plex-sans', '400-italic.css')}">
-<link rel="stylesheet" href="${font('@fontsource/ibm-plex-sans', '600.css')}">
+<link rel="stylesheet" href="${font('@fontsource-variable/inter', 'wght.css')}">
+<link rel="stylesheet" href="${font('@fontsource-variable/inter', 'wght-italic.css')}">
 <link rel="stylesheet" href="${font('@fontsource/ibm-plex-mono', '400.css')}">
 <link rel="stylesheet" href="${font('@fontsource/ibm-plex-mono', '500.css')}">
 <style>
-  :root { --ink:#16202E; --muted:#6B6A63; --teal:#0B7A75; --plum:#B0306A; --amber:#F2B33D; --line:#D9D4C6; --navy:#0F1A2B; --paper:#F4F1E8; }
+  :root { --ink:#1E293B; --muted:#64748B; --teal:#1E40AF; --plum:#DC2626; --amber:#F97316; --line:#E2E8F0; --navy:#0F172A; --paper:#F8FAFC; }
   @page { size: A4; margin: 16mm 15mm 18mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font: 10.6pt/1.55 'IBM Plex Sans', Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .serif, h1, h2 { font-family: 'Fraunces Variable', Georgia, serif; font-variation-settings: 'opsz' 72, 'SOFT' 30; }
-  mark { background: linear-gradient(transparent 12%, rgba(242,179,61,.55) 12%, rgba(242,179,61,.55) 92%, transparent 92%); color: inherit; padding: 0 1.5pt; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-  code { font: 9.4pt 'IBM Plex Mono', monospace; background: #EAF3F1; padding: 0 3pt; border-radius: 3pt; }
+  body { font: 10.2pt/1.55 'Inter Variable', 'Segoe UI', Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .serif, h1, h2 { font-family: 'Inter Variable', 'Segoe UI', Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em; }
+  mark { background: linear-gradient(transparent 12%, rgba(249,115,22,.55) 12%, rgba(249,115,22,.55) 92%, transparent 92%); color: inherit; padding: 0 1.5pt; font-weight: 600; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  code { font: 9.4pt 'IBM Plex Mono', monospace; background: #EFF6FF; padding: 0 3pt; border-radius: 3pt; }
 
   /* titulní blok */
-  .cover { background: var(--navy); color: #EDE9DF; border-radius: 10pt; padding: 18mm 14mm 12mm; margin-bottom: 9mm; }
+  .cover { background: var(--navy); color: #F1F5F9; border-radius: 10pt; padding: 18mm 14mm 12mm; margin-bottom: 9mm; }
   .eyebrow { font: 500 8.4pt/1.3 'IBM Plex Mono', monospace; letter-spacing: 1.2pt; text-transform: uppercase; color: var(--teal); margin-bottom: 4pt; }
   .cover .eyebrow { color: var(--amber); }
   .cover h1 { font-size: 30pt; line-height: 1.02; font-weight: 650; letter-spacing: -0.6pt; }
-  .cover .sub { font-family: 'Fraunces Variable', serif; font-style: italic; font-size: 17pt; color: var(--amber); margin-top: 3pt; }
-  .cover .who { margin-top: 10mm; display: flex; justify-content: space-between; font: 9pt 'IBM Plex Mono', monospace; letter-spacing: .6pt; color: #9AA3B2; text-transform: uppercase; }
-  .cover .who b { color: #EDE9DF; font-weight: 500; }
+  .cover .sub { font-family: 'Inter Variable', sans-serif; font-weight: 600; font-size: 17pt; color: var(--amber); margin-top: 3pt; }
+  .cover .who { margin-top: 10mm; display: flex; justify-content: space-between; font: 9pt 'IBM Plex Mono', monospace; letter-spacing: .6pt; color: #94A3B8; text-transform: uppercase; }
+  .cover .who b { color: #F1F5F9; font-weight: 500; }
   .legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-bottom: 8mm; }
   .legend div { border: 1pt solid var(--line); border-radius: 6pt; padding: 3.2mm 3.6mm; font-size: 9.2pt; line-height: 1.4; }
   .legend b { display: block; font: 500 8pt 'IBM Plex Mono', monospace; letter-spacing: .8pt; text-transform: uppercase; color: var(--teal); margin-bottom: 2pt; }
@@ -114,13 +111,13 @@ const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
   .gloss th span, .reading span { font: 400 8pt 'IBM Plex Mono', monospace; color: var(--muted); }
   .calc th { width: 46mm; font-weight: 600; }
   tr { break-inside: avoid; }
-  .formula { font: 600 15pt 'IBM Plex Mono', monospace; text-align: center; background: #EAF3F1; color: #0A4F4B; border-radius: 6pt; padding: 3mm; margin: 2mm 0 3mm; }
+  .formula { font: 600 15pt 'IBM Plex Mono', monospace; text-align: center; background: #EFF6FF; color: #1E3A8A; border-radius: 6pt; padding: 3mm; margin: 2mm 0 3mm; }
   .qa dt { font-weight: 600; margin-top: 4mm; break-after: avoid; }
   .qa dt::before { content: 'Q · '; font-family: 'IBM Plex Mono', monospace; color: var(--plum); }
   .qa dd { margin: 1.5pt 0 0 0; padding-left: 9pt; border-left: 2pt solid var(--line); break-inside: avoid; }
   .reading li { margin-bottom: 5pt; } .reading a { display: block; font: 8.2pt/1.5 'IBM Plex Mono', monospace; color: var(--teal); text-decoration: underline; word-break: break-all; }
   a { color: var(--teal); }
-  .cheat { margin-top: 8mm; background: var(--navy); color: #EDE9DF; border-radius: 8pt; padding: 5mm 6mm; break-inside: avoid; }
+  .cheat { margin-top: 8mm; background: var(--navy); color: #F1F5F9; border-radius: 8pt; padding: 5mm 6mm; break-inside: avoid; }
   .cheat .eyebrow { color: var(--amber); }
   .cheat p { margin-bottom: 3pt; } .cheat b { color: var(--amber); font-weight: 600; }
 </style></head><body>
@@ -151,7 +148,7 @@ await pdfPage.pdf({
   printBackground: true,
   displayHeaderFooter: true,
   headerTemplate: '<span></span>',
-  footerTemplate: `<div style="width:100%;font:8px 'IBM Plex Mono',monospace;color:#6B6A63;padding:0 15mm;display:flex;justify-content:space-between;letter-spacing:.5px"><span>DÉLICIOUS POD ZÁTĚŽÍ · SCÉNÁŘ · OLDŘICH JAN ŠVEHLA</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+  footerTemplate: `<div style="width:100%;font:8px 'IBM Plex Mono',monospace;color:#64748B;padding:0 15mm;display:flex;justify-content:space-between;letter-spacing:.5px"><span>DÉLICIOUS POD ZÁTĚŽÍ · SCÉNÁŘ · OLDŘICH JAN ŠVEHLA</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
   margin: { top: '16mm', bottom: '18mm', left: '15mm', right: '15mm' },
 });
 await browser.close();
