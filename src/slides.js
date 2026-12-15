@@ -93,7 +93,6 @@ export const slides = [
   <text x="1880" y="670" text-anchor="end" fill="${C.amber}" font-size="22" letter-spacing="1.5" ${MONO}>~175 REQ/S A DÁL NIC</text>
 </svg>
 <div class="brand" style="left:128px;top:96px"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#E8794A" fill-rule="evenodd" d="M.5 6a.5.5 0 0 0-.488.608l1.652 7.434A2.5 2.5 0 0 0 4.104 16h5.792a2.5 2.5 0 0 0 2.44-1.958l.131-.59a3 3 0 0 0 1.3-5.854l.221-.99A.5.5 0 0 0 13.5 6H.5ZM13 12.5a2.010 2.010 0 0 1-.316-.025l.867-3.898A2.001 2.001 0 0 1 13 12.5Z"/><path fill="#E8794A" d="M4.4.8 4.2 1.1c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C3.1 2.9 3 2.4 3 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 4.4.8Zm3 0-.2.3c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C6.1 2.9 6 2.4 6 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 7.4.8Zm3 0-.2.3c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C9.1 2.9 9 2.4 9 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 10.4.8Z"/></svg><span>Délicious</span></div>
-<p class="label right" style="left:992px;top:108px;width:800px">Protokol č. 2 · 19 listů · 11 min</p>
 <p class="kicker" style="left:128px;top:196px;width:1400px">2. samostatná práce · KIV/PTE Pokročilé testování · ZČU FAV</p>
 <h1 class="display" data-split style="left:120px;top:236px;width:1650px;font-size:184px">Délicious pod zátěží</h1>
 <p class="italic" style="left:128px;top:418px;width:1500px;font-size:70px;line-height:1.1"><span class="grad">monitoring, zátěž a fuzzing</span></p>
@@ -389,7 +388,7 @@ export const slides = [
     cls: 'paper',
     section: '03 · Fuzzing',
     tr: 'slide',
-    sec: 37,
+    sec: 42,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Průběh fuzzingu · 7. 12., 30 minut</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">10 140 požadavků, žádná 5xx</h2>
@@ -402,7 +401,7 @@ export const slides = [
   <p class="n">4 nálezy RESTleru</p>
   <p class="small" style="margin-top:14px">…/products/1<b>?injected_query_string=123</b> vrací 200. API ignoruje neznámé parametry: návrhové rozhodnutí, ne chyba.</p>
 </div>`,
-    notes: `==Třicet minut, deset tisíc požadavků, ani jedna 5xx==, a ==odezva se nezměnila==, P95 na serveru 6,5 milisekundy. Většina odpovědí jsou 400, protože RESTler data rozbíjí, a ==to je správné odmítnutí, ne chyba==. [KLIK] Jeho čtyři nálezy jsou stejné: ==API ignoruje neznámý parametr v URL==. To je návrhové rozhodnutí, ne chyba.`,
+    notes: `==Třicet minut, deset tisíc požadavků, ani jedna 5xx==, a ==odezva ani prostředky se nezměnily==: P95 na serveru 6,5 milisekundy, procesor webu v průměru dvě procenta. Většina odpovědí jsou 400, protože RESTler data rozbíjí, a ==to je správné odmítnutí, ne chyba==. [KLIK] Jeho čtyři nálezy jsou stejné: ==API ignoruje neznámý parametr v URL==. To je návrhové rozhodnutí, ne chyba.`,
   },
 
   {

@@ -4,7 +4,7 @@ Tučně jsou klíčové věty. Verze k tisku: SCENAR.pdf.
 
 2. samostatná práce KIV/PTE (Pokročilé testování), ZČU FAV · Oldřich Jan Švehla · prezentace 16. 12. 2026
 
-Plánovaná délka **10:48** (745 vyslovených slov; čas počítá s klidným tempem 90 slov za minutu, 2 s na každý klik a s oběma živými ukázkami (Kibana 40 s, Swagger 45 s)).
+Plánovaná délka **10:53** (753 vyslovených slov; čas počítá s klidným tempem 90 slov za minutu, 2 s na každý klik a s oběma živými ukázkami (Kibana 40 s, Swagger 45 s)).
 `[KLIK]` znamená posun na další krok (šipka → nebo mezerník).
 V prezentaci otevře klávesa **P** režim řečníka s tímto textem, časovačem a náhledem dalšího kroku.
 
@@ -94,31 +94,31 @@ RESTler od Microsoftu si z OpenAPI vygeneruje gramatiku a skládá posloupnosti 
 
 ## 15 · Průběh fuzzingu
 
-*7:15–7:52 · cca 37 s*
+*7:15–7:57 · cca 42 s*
 
-**Třicet minut, deset tisíc požadavků, ani jedna 5xx**, a **odezva se nezměnila**, P95 na serveru 6,5 milisekundy. Většina odpovědí jsou 400, protože RESTler data rozbíjí, a **to je správné odmítnutí, ne chyba**. `[KLIK]` Jeho čtyři nálezy jsou stejné: **API ignoruje neznámý parametr v URL**. To je návrhové rozhodnutí, ne chyba.
+**Třicet minut, deset tisíc požadavků, ani jedna 5xx**, a **odezva ani prostředky se nezměnily**: P95 na serveru 6,5 milisekundy, procesor webu v průměru dvě procenta. Většina odpovědí jsou 400, protože RESTler data rozbíjí, a **to je správné odmítnutí, ne chyba**. `[KLIK]` Jeho čtyři nálezy jsou stejné: **API ignoruje neznámý parametr v URL**. To je návrhové rozhodnutí, ne chyba.
 
 ## 16 · Nalezené chyby a reprodukce (živá ukázka)
 
-*7:52–9:30 · cca 98 s*
+*7:57–9:35 · cca 98 s*
 
 Skutečnou chybu našla až **kontrola dat: po přerušeném fuzzingu deset objednávek bez položek**. Po plném běhu nula, protože **RESTler po sobě uklidil**. Příčina je kaskádové mazání, ukážu to. [UKÁZKA asi 45 s, produkt a objednávka jsou připravené předem: 1) v terminálu consistency.sql → 0; 2) Swagger jako dodavatel: DELETE /products/{id} → 204; 3) znovu consistency.sql → 1.] Kontrola nula. Smažu produkt, **API vrátí 204**, a kontrola jedna: **objednávka za sto padesát korun bez položek**. `[KLIK]` Druhou chybu jsem našel v kódu: **catch na PDOException nic nechytí**, chybí import, takže se neprovede rollback. `[KLIK]` K tomu tři výkonové problémy z předchozí části.
 
 ## 17 · Jak monitoring pomohl
 
-*9:30–9:59 · cca 29 s*
+*9:35–10:04 · cca 29 s*
 
 **Monitoring neřekl jen že, ale proč**: spany SQL ukázaly N+1, procesy proti procesoru ukázaly, že **víc výkonu by nepomohlo**, a trace_id vedlo ke konkrétnímu požadavku. `[KLIK]` **Frontu před aplikací ale neviděl**, proto se musí měřit **server i klient**.
 
 ## 18 · Limity testování a návrhy na zlepšení
 
-*9:59–10:26 · cca 27 s*
+*10:04–10:31 · cca 27 s*
 
 Limity: **vše běželo na jednom notebooku**, takže platí poměry a bod zlomu, ne absolutní čísla. `[KLIK]` Opravil bych **nejdřív obě chyby v kódu**, pak **Apache v režimu event s PHP-FPM** a položky objednávek jedním dotazem.
 
 ## 19 · Závěr
 
-*10:26–10:48 · cca 22 s*
+*10:31–10:53 · cca 22 s*
 
 Shrnuto: **nula odpovědí 5xx ve všech testech**, limity jsou v konfiguraci serveru a v integritě dat. A z monitoringu si odnáším, že **jedna strana nestačí**. Děkuju, rád odpovím na otázky.
 
