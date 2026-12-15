@@ -15,7 +15,7 @@ let md = `# Délicious pod zátěží: text k přednesu
 
 Tučně jsou klíčové věty. Verze k tisku: SCENAR.pdf.
 
-2. samostatná práce KIV/PTE (Pokročilé testování), ZČU FAV · Oldřich Jan Švehla · prezentace 16. 12. 2026
+2. samostatná práce KIV/PTE (Pokročilé testování), ZČU FAV, Oldřich Jan Švehla, prezentace 16. 12. 2026
 
 Plánovaná délka **${mmss(total)}** (${words} vyslovených slov; čas počítá s klidným tempem 90 slov za minutu, 2 s na každý klik a s oběma živými ukázkami (Kibana 40 s, Swagger 45 s)).
 \`[KLIK]\` znamená posun na další krok (šipka → nebo mezerník).
@@ -23,8 +23,8 @@ V prezentaci otevře klávesa **P** režim řečníka s tímto textem, časovač
 
 `;
 slides.forEach((s, i) => {
-  md += `## ${pad(i + 1)} · ${titles[s.id] || s.id}\n\n`;
-  md += `*${mmss(t)}–${mmss(t + s.sec)} · cca ${s.sec} s*\n\n`;
+  md += `## ${pad(i + 1)} ${titles[s.id] || s.id}\n\n`;
+  md += `*${mmss(t)}–${mmss(t + s.sec)}, cca ${s.sec} s*\n\n`;
   md += `${s.notes.replace(/==(.+?)==/g, '**$1**').replace(/\[KLIK\]/g, '`[KLIK]`')}\n\n`;
   t += s.sec;
 });

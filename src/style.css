@@ -375,7 +375,7 @@ mark.hl { background: rgba(232, 121, 74, 0.28); color: inherit; border-bottom: 2
 @media (pointer: coarse) { .hint { display: none; } }
 @media (orientation: portrait) and (max-width: 760px) {
   body:not(.print)::after {
-    content: 'Otočte telefon na šířku · klepnutí vpravo = dál, vlevo = zpět';
+    content: 'Otočte telefon na šířku. Klepnutí vpravo = dál, vlevo = zpět.';
     position: fixed;
     left: 16px;
     right: 16px;

@@ -20,19 +20,20 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 // ---------------------------------------------------------------------------
 
 function headHTML(s, i) {
+  return ''; // záhlaví (název, kapitola, číslo slidu) se nezobrazuje
   if (s.head === false) return '';
   return `<div class="head">
     <p class="l">Délicious pod zátěží</p>
-    <p class="c">${(s.section || '').replace(/^(\d+) · /, '<span class="num">$1</span>')}</p>
+    <p class="c">${(s.section || '').replace(/^(\d+) /, '<span class="num">$1</span>')}</p>
     <p class="r">${pad(i + 1)} / ${pad(TOTAL)}</p>
     <span class="rule"></span>
     <span class="bar" style="width:${((i + 1) / TOTAL) * 100}%"></span>
   </div>`;
 }
 
-// nadpisek: „Stress test · 6. 12. 12:28–12:49“ → téma kurzívou + technický detail za linkou
+// nadpisek: „Stress test | 6. 12. 12:28–12:49“ → téma kurzívou + technický detail za linkou
 function splitKicker(el) {
-  const [main, ...rest] = el.textContent.split(' · ');
+  const [main, ...rest] = el.textContent.split(' | ');
   el.textContent = '';
   const m = document.createElement('span');
   m.className = 'k-main';
@@ -251,10 +252,10 @@ function audience() {
   progress.className = 'progress';
   const hint = document.createElement('div');
   hint.className = 'hint';
-  hint.textContent = '← → krok · F celá obrazovka · N poznámky · P režim řečníka';
+  hint.textContent = '← → krok F celá obrazovka N poznámky P režim řečníka';
   const overlay = document.createElement('div');
   overlay.className = 'notes-overlay';
-  app.append(viewport, progress, hint, overlay);
+  app.append(viewport, hint, overlay); // bez ukazatele průběhu na slidu
 
   const resize = () => fit(stage, viewport);
   window.addEventListener('resize', resize);
@@ -265,8 +266,8 @@ function audience() {
     show(stage, i, st);
     const done = slides.slice(0, i).reduce((a, s) => a + (s.steps || 0) + 1, 0) + st + 1;
     progress.style.width = `${(done / allSteps()) * 100}%`;
-    overlay.innerHTML = `<div class="meta">${pad(i + 1)} / ${pad(TOTAL)} · krok ${st}/${slides[i].steps || 0} · ~${slides[i].sec} s</div>${notesHTML(slides[i].notes)}`;
-    document.title = `${pad(i + 1)} · Délicious pod zátěží`;
+    overlay.innerHTML = `<div class="meta">${pad(i + 1)}/${pad(TOTAL)} krok ${st}/${slides[i].steps || 0} ~${slides[i].sec} s</div>${notesHTML(slides[i].notes)}`;
+    document.title = 'Délicious pod zátěží';
   });
   setTimeout(() => hint.classList.add('gone'), 4000);
 
@@ -309,7 +310,7 @@ function presenter() {
       <button type="button" class="reset">Start / reset</button>
       <span class="pos"></span>
       <span class="budget"></span>
-      <span style="margin-left:auto">← → krok · Home/End</span>
+      <span style="margin-left:auto">← → krok Home/End</span>
     </div>
     <div class="col"><div class="label">Aktuální slide</div><div class="frame cur"></div></div>
     <div class="col"><div class="label">Další krok</div><div class="frame nxt"></div><div class="notes"></div></div>
@@ -354,10 +355,10 @@ function presenter() {
       ns = ni === i ? st : 0;
     }
     show(nxt, ni, ns, { animate: false });
-    pos.textContent = `Slide ${pad(i + 1)} / ${pad(TOTAL)} · krok ${st}/${slides[i].steps || 0}`;
+    pos.textContent = `Slide ${pad(i + 1)}/${pad(TOTAL)} krok ${st}/${slides[i].steps || 0}`;
     const elapsed = slides.slice(0, i).reduce((a, s) => a + s.sec, 0);
     budget.textContent = `plán: ${mmss(elapsed)} z ${mmss(totalBudget)}`;
-    notes.innerHTML = `<div class="meta">${slides[i].id} · ~${slides[i].sec} s</div>${notesHTML(slides[i].notes)}`;
+    notes.innerHTML = `<div class="meta">${slides[i].id} ~${slides[i].sec} s</div>${notesHTML(slides[i].notes)}`;
   });
   bindKeys();
   const [i, st] = parseHash();

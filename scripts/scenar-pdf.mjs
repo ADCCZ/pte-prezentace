@@ -54,7 +54,7 @@ const sections = slides
 <article class="slide">
   <div class="thumb"><img src="s${pad(i + 1)}.png" alt="Slide ${i + 1}"></div>
   <div class="text">
-    <div class="meta"><span class="no">${pad(i + 1)}</span><span class="time">${mmss(from)}–${mmss(t)} · ~${s.sec} s</span></div>
+    <div class="meta"><span class="no">${pad(i + 1)}</span><span class="time">${mmss(from)}–${mmss(t)}, asi ${s.sec} s</span></div>
     <h2>${titles[s.id] || s.id}</h2>
     ${paras}
   </div>
@@ -121,7 +121,7 @@ const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
   tr { break-inside: avoid; }
   .formula { font: 600 15pt 'JetBrains Mono', monospace; text-align: center; border: 1pt solid var(--teal); color: var(--teal); padding: 3mm; margin: 2mm 0 3mm; }
   .qa dt { font-weight: 600; margin-top: 4mm; break-after: avoid; }
-  .qa dt::before { content: 'Q · '; font-family: 'JetBrains Mono', monospace; color: var(--plum); }
+  .qa dt::before { content: 'Otázka: '; font-family: 'JetBrains Mono', monospace; color: var(--plum); }
   .qa dd { margin: 1.5pt 0 0 0; padding-left: 9pt; border-left: 2pt solid var(--line); break-inside: avoid; }
   .reading li { margin-bottom: 5pt; } .reading a { display: block; font: 8.2pt/1.5 'JetBrains Mono', monospace; color: var(--teal); text-decoration: underline; word-break: break-all; }
   a { color: var(--teal); }
@@ -130,10 +130,10 @@ const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
   .cheat p { margin-bottom: 3pt; } .cheat b { color: var(--amber); font-weight: 600; }
 </style></head><body>
 <header class="cover">
-  <p class="eyebrow">Scénář přednesu · KIV/PTE · 2. samostatná práce · 16. 12. 2026</p>
+  <p class="eyebrow">Scénář přednesu, KIV/PTE, 2. samostatná práce, 16. 12. 2026</p>
   <h1>Délicious pod zátěží</h1>
   <p class="sub">monitoring, zátěž a fuzzing</p>
-  <div class="who"><span><b>Oldřich Jan Švehla</b></span><span>${slides.length} slidů · plán ${mmss(total)}</span></div>
+  <div class="who"><span><b>Oldřich Jan Švehla</b></span><span>${slides.length} slidů, plán ${mmss(total)}</span></div>
 </header>
 <div class="legend">
   <div><b>Zvýraznění</b><mark>Klíčová věta</mark>, kterou je dobré říct skoro doslova.</div>
@@ -161,7 +161,7 @@ await pdfPage.pdf({
   printBackground: true,
   displayHeaderFooter: true,
   headerTemplate: '<span></span>',
-  footerTemplate: `<div style="width:100%;font:8px 'JetBrains Mono',monospace;color:#5e594f;padding:0 15mm;display:flex;justify-content:space-between;letter-spacing:.5px"><span>DÉLICIOUS POD ZÁTĚŽÍ · SCÉNÁŘ · OLDŘICH JAN ŠVEHLA</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+  footerTemplate: `<div style="width:100%;font:8px 'JetBrains Mono',monospace;color:#5e594f;padding:0 15mm;display:flex;justify-content:space-between;letter-spacing:.5px"><span>Scénář přednesu: Délicious pod zátěží, Oldřich Jan Švehla</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
   margin: { top: '16mm', bottom: '18mm', left: '15mm', right: '15mm' },
 });
 await browser.close();

@@ -61,7 +61,6 @@ const codeBars = codes
 // předěl kapitoly
 const divider = (n, title, sub) => `
 <p class="display" aria-hidden="true" style="right:96px;top:150px;width:900px;text-align:right;font-size:560px;color:transparent;-webkit-text-stroke:2px rgba(232,121,74,.7);letter-spacing:-20px">${n}</p>
-<p class="kicker" style="left:128px;top:330px;width:900px">Část ${n} ze 03</p>
 <h1 class="display" data-split style="left:124px;top:390px;width:1300px;font-size:150px">${title}</h1>
 <p class="body muted" style="left:128px;top:${title.includes('<br>') ? 730 : 600}px;width:1000px">${sub}</p>`;
 
@@ -93,7 +92,7 @@ export const slides = [
   <text x="1880" y="670" text-anchor="end" fill="${C.amber}" font-size="22" letter-spacing="1.5" ${MONO}>~175 REQ/S A DÁL NIC</text>
 </svg>
 <div class="brand" style="left:128px;top:96px"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#E8794A" fill-rule="evenodd" d="M.5 6a.5.5 0 0 0-.488.608l1.652 7.434A2.5 2.5 0 0 0 4.104 16h5.792a2.5 2.5 0 0 0 2.44-1.958l.131-.59a3 3 0 0 0 1.3-5.854l.221-.99A.5.5 0 0 0 13.5 6H.5ZM13 12.5a2.010 2.010 0 0 1-.316-.025l.867-3.898A2.001 2.001 0 0 1 13 12.5Z"/><path fill="#E8794A" d="M4.4.8 4.2 1.1c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C3.1 2.9 3 2.4 3 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 4.4.8Zm3 0-.2.3c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C6.1 2.9 6 2.4 6 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 7.4.8Zm3 0-.2.3c-.2.3-.4.6-.4.8 0 .3.3.6.6 1 .3.4.6.8.6 1.3 0 .5-.4 1.1-.8 1.6a.5.5 0 0 1-.8-.6c.3-.4.5-.8.5-1 0-.2-.2-.5-.5-.9C9.1 2.9 9 2.4 9 1.5c0-.6.5-1.2.6-1.4A.5.5 0 0 1 10.4.8Z"/></svg><span>Délicious</span></div>
-<p class="kicker" style="left:128px;top:196px;width:1400px">2. samostatná práce · KIV/PTE Pokročilé testování · ZČU FAV</p>
+<p class="kicker" style="left:128px;top:196px;width:1400px">2. samostatná práce | KIV/PTE Pokročilé testování | ZČU FAV</p>
 <h1 class="display" data-split style="left:120px;top:236px;width:1650px;font-size:184px">Délicious pod zátěží</h1>
 <p class="italic" style="left:128px;top:418px;width:1500px;font-size:70px;line-height:1.1"><span class="grad">monitoring, zátěž a fuzzing</span></p>
 <p class="body" style="left:128px;top:520px;width:860px;color:${C.onDarkMuted}">OpenTelemetry a Kibana, pět scénářů v k6 a RESTler nad vlastní webovou aplikací.</p>
@@ -110,13 +109,13 @@ export const slides = [
     sec: 24,
     html: `
 <div class="panel" style="left:128px;top:150px;width:808px;height:520px">
-  <p class="n">01  stabilita</p>
+  <p class="n">stabilita</p>
   <h2 class="title" style="font-size:56px;margin-top:14px">Aplikace nespadla ani jednou.</h2>
   <p class="display teal" style="font-size:150px;line-height:1;margin-top:40px"><span data-count>0</span>× 5xx</p>
   <p class="small" style="margin-top:30px">Ve všech pěti zátěžových scénářích i ve 30 minutách fuzzingu.</p>
 </div>
 <div class="panel" style="left:984px;top:150px;width:808px;height:520px">
-  <p class="n">02  limity</p>
+  <p class="n">limity</p>
   <h2 class="title plum" style="font-size:56px;margin-top:14px">Láme se jinde.</h2>
   <p class="body" style="margin-top:40px"><b>Konfigurace serveru:</b> strop ~150 souběžných uživatelů, i když procesor má rezervu.</p>
   <p class="body" style="margin-top:24px"><b>Integrita dat:</b> smazání produktu potichu mění staré objednávky.</p>
@@ -138,7 +137,7 @@ export const slides = [
   {
     id: 'aplikace',
     cls: 'paper',
-    section: '01 · Aplikace a monitoring',
+    section: '01 Aplikace a monitoring',
     tr: 'slide',
     sec: 28,
     html: `
@@ -146,27 +145,27 @@ export const slides = [
 <h2 class="title" style="left:128px;top:196px;width:1664px">Délicious: PHP, MVC, Twig, MariaDB</h2>
 <p class="body" style="left:128px;top:320px;width:700px">Zákazník objedná jídlo z restaurace, dodavatel spravuje nabídku a vyřizuje objednávky, admin schvaluje dodavatele.</p>
 <p class="body" style="left:128px;top:520px;width:700px">Původně čistě webová aplikace. <b>REST API jsem dopsal</b>, protože bez popisu API nejde použít RESTler.</p>
-<p class="chip" style="left:128px;top:740px">111 uživatelů · 300 produktů · 1 000 objednávek</p>
+<p class="chip" style="left:128px;top:740px">111 uživatelů, 300 produktů, 1 000 objednávek</p>
 <table class="tbl" style="left:900px;top:320px;width:892px">
   <tr><th style="width:420px">REST API /api/v1</th><th>operace</th></tr>
-  <tr><td>Přihlášení (Bearer token)</td><td style="font-family:IBM Plex Mono,monospace;font-size:24px">register · login · logout</td></tr>
+  <tr><td>Přihlášení (Bearer token)</td><td style="font-family:IBM Plex Mono,monospace;font-size:24px">register, login, logout</td></tr>
   <tr><td>Produkty (CRUD)</td><td style="font-family:IBM Plex Mono,monospace;font-size:24px">GET POST PUT PATCH DELETE</td></tr>
   <tr><td>Objednávky + stavový automat</td><td style="font-family:IBM Plex Mono,monospace;font-size:24px">GET POST PATCH DELETE</td></tr>
   <tr><td>Uživatelé (admin)</td><td style="font-family:IBM Plex Mono,monospace;font-size:24px">GET PATCH DELETE</td></tr>
   <tr><td>Validace, chyby s trace_id</td><td style="font-family:IBM Plex Mono,monospace;font-size:24px">400 401 403 404 409 422</td></tr>
 </table>
-<p class="small muted" style="left:900px;top:820px;width:892px">21 operací · OpenAPI 3.0 · Swagger UI na /api-docs.html</p>`,
+<p class="small muted" style="left:900px;top:820px;width:892px">21 operací, OpenAPI 3.0, Swagger UI na /api-docs.html</p>`,
     notes: `Délicious je PHP aplikace s MariaDB: zákazník objednává, dodavatel spravuje nabídku, admin schvaluje. ==API původně neměla==, a protože RESTler bez popisu API nefunguje, ==dopsal jsem jednadvacet operací== s OpenAPI a Swaggerem. Validace je striktní a ==každá chyba vrací trace_id==. [POZNÁMKA: 21 operací = produkty 6 (výpis, detail, vytvoření, PUT, PATCH, smazání), objednávky 5, uživatelé 5, přihlášení 3 (registrace, login, logout), dodavatelé 1, health 1. trace_id = jedinečné ID trasy požadavku. Klient ho dostane v každé chybové odpovědi a podle něj se v Kibaně najde přesně ten požadavek i jeho SQL dotazy. Do původního kódu webu se sáhlo jen v 5 souborech kvůli napojení, web se chová stejně.]`,
   },
 
   {
     id: 'architektura',
     cls: 'paper',
-    section: '01 · Aplikace a monitoring',
+    section: '01 Aplikace a monitoring',
     tr: 'slide',
     sec: 40,
     html: `
-<p class="kicker" style="left:128px;top:150px;width:900px">Architektura · vše v Dockeru</p>
+<p class="kicker" style="left:128px;top:150px;width:900px">Architektura | vše v Dockeru</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Aplikace, monitoring a generátory zátěže</h2>
 <svg aria-label="k6 a RESTler posílají požadavky na web (Apache a PHP), ten se ptá MariaDB a posílá trasy a logy do OTel Collectoru; Collector sbírá metriky a ukládá vše do Elasticsearch, nad kterým běží Kibana" style="left:128px;top:320px" width="1664" height="640" viewBox="0 0 1664 640">
   <defs>
@@ -190,10 +189,10 @@ export const slides = [
   <text x="626" y="378" fill="${C.muted}" font-size="19" ${MONO}>SQL</text>
   ${box(0, 60, 300, 120, 'k6 2.3', ['generátor zátěže', '(Windows)'], C.ink, C.ink, C.onDark)}
   ${box(0, 260, 300, 120, 'RESTler 9.3', ['fuzzer REST API', '(kontejner)'], C.ink, C.ink, C.onDark)}
-  ${box(420, 120, 380, 200, 'web', ['Apache prefork, PHP 8.2', 'Délicious + REST API', 'instrumentace OTel', '2 CPU · 1 GB · 150 procesů'], C.paper, C.ink)}
-  ${box(420, 420, 380, 140, 'MariaDB 10.11', ['1 CPU · 512 MB', 'max 151 spojení'], C.paper, C.ink)}
+  ${box(420, 120, 380, 200, 'web', ['Apache prefork, PHP 8.2', 'Délicious + REST API', 'instrumentace OTel', '2 CPU, 1 GB, 150 procesů'], C.paper, C.ink)}
+  ${box(420, 420, 380, 140, 'MariaDB 10.11', ['1 CPU, 512 MB', 'max 151 spojení'], C.paper, C.ink)}
   ${box(920, 120, 340, 190, 'OTel Collector', ['contrib 0.145', 'příjem OTLP', '+ sběr metrik'], C.tealSoft, C.teal)}
-  ${box(1360, 150, 304, 130, 'Elasticsearch', ['8.19 · traces,', 'logs, metrics'], C.tealSoft, C.teal)}
+  ${box(1360, 150, 304, 130, 'Elasticsearch', ['traces, logs', 'a metrics'], C.tealSoft, C.teal)}
   ${box(1360, 400, 304, 130, 'Kibana 8.19', ['dashboard,', 'Discover'], C.tealSoft, C.teal)}
 </svg>`,
     notes: `Všechno běží v Dockeru, ==web má dvě jádra a gigabajt paměti==. Zátěž posílá k6 z Windows, fuzzer RESTler z kontejneru. Aplikace posílá ==trasy a logy přes OpenTelemetry==, Collector přidá metriky kontejnerů, ==procesů Apache== a databáze a ukládá je do Elasticsearch. Místo Grafany ze zadání používám Kibanu z cvičení; ==díky OpenTelemetry by šla Grafana připojit bez změny aplikace==. [POZNÁMKA: Collector je prostředník: přijímá data z aplikace a k6, sám sbírá metriky Dockeru, Apache a MariaDB a všechno posílá do Elasticsearch. Limity 2 jádra a 1 GB: aby aplikace měla pevně dané prostředky jako na serveru a měření šla zopakovat. OTLP = protokol OpenTelemetry pro přenos dat.]`,
@@ -202,7 +201,7 @@ export const slides = [
   {
     id: 'monitoring',
     cls: 'paper',
-    section: '01 · Aplikace a monitoring',
+    section: '01 Aplikace a monitoring',
     tr: 'slide',
     sec: 74,
     html: `
@@ -220,8 +219,8 @@ export const slides = [
   <p class="n">metriky</p>
   <p class="small" style="margin-top:16px">CPU a RAM kontejnerů, <b>obsazené procesy Apache</b>, spojení MariaDB, virtuální uživatelé k6.</p>
 </div>
-<p class="chip" style="left:128px;top:720px">Provoz · Výkonnost · Prostředky · Chybovost 4xx / 5xx · Průběh zátěže</p>
-<p class="body" data-step="1" style="left:128px;top:830px;width:1664px"><span class="mark">Živá ukázka v Kibaně</span> · 19 grafů, instrumentace PHP je vlastní lehká knihovna bez závislostí.</p>`,
+<p class="chip" style="left:128px;top:720px">Provoz, výkonnost, prostředky, chybovost 4xx / 5xx, průběh zátěže</p>
+<p class="body" data-step="1" style="left:128px;top:830px;width:1664px"><span class="mark">Živá ukázka v Kibaně:</span> 19 grafů. Instrumentace PHP je vlastní lehká knihovna bez závislostí.</p>`,
     notes: `Měřím trasy, logy a metriky. Každý požadavek je span a ==pod ním span každého SQL dotazu==. [KLIK] [UKÁZKA asi 40 s: záložka „Load“ – nahoře provoz, pak tabulka „Endpointy“, sloupec SQL/req. Pak zpět do prezentace.] Tohle je dashboard z load testu. Nejzajímavější je poslední sloupec: ==u většiny endpointů tři SQL dotazy, u výpisu objednávek devatenáct==. Chyby serveru a odmítnutí 4xx mají ==každé svůj graf==. [POZNÁMKA: Span = jeden úsek práce s časem začátku a délkou. HTTP požadavek je kořenový span, pod ním jsou spany SQL dotazů. SQL/req = průměrný počet dotazů do databáze na jeden požadavek. Výpis objednávek dělá 1 dotaz na seznam a pak zvlášť dotaz na položky každé objednávky, to je N+1 (slide 10).]`,
   },
 
@@ -238,11 +237,11 @@ export const slides = [
   {
     id: 'scenare',
     cls: 'paper',
-    section: '02 · Zátěž',
+    section: '02 Zátěž',
     tr: 'slide',
     sec: 27,
     html: `
-<p class="kicker" style="left:128px;top:150px;width:900px">Zátěžové scénáře · k6</p>
+<p class="kicker" style="left:128px;top:150px;width:900px">Zátěžové scénáře | k6</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Pět scénářů, stejné chování uživatelů</h2>
 <table class="tbl" style="left:128px;top:320px;width:1664px">
   <tr><th style="width:250px">Scénář</th><th style="width:780px">Průběh</th><th style="width:420px">Cíl</th><th>Délka</th></tr>
@@ -252,18 +251,18 @@ export const slides = [
   <tr><td>Spike</td><td>10 → za 10 s 300 VU na 1 min → zpět 10</td><td>výkyv a zotavení</td><td class="v">6,5 min</td></tr>
   <tr><td>Soak</td><td>30 VU konstantně</td><td>hromadící se problémy</td><td class="v">60 min</td></tr>
 </table>
-<p class="chip" style="left:128px;top:800px">75 % zákazníci · 18 % dodavatelé · 7 % admini · pauza 1–3 s · před každým scénářem čistá DB</p>`,
+<p class="chip" style="left:128px;top:800px">75 % zákazníci, 18 % dodavatelé, 7 % admini, pauza 1–3 s, před každým scénářem čistá DB</p>`,
     notes: `Všech pět scénářů v k6 má ==stejné chování uživatelů==: hlavně zákazníci, kteří prohlížejí a objednávají, mezi kroky pauza. Liší se jen počtem uživatelů, ==od pěti v baseline po čtyři sta ve stressu==. ==Před každým scénářem čistá databáze.== [POZNÁMKA: VU = virtuální uživatel, jeden simulovaný člověk, který opakovaně prochází scénář. Pauza 1–3 s mezi kroky napodobuje čtení stránky, bez ní by jeden VU posílal požadavky nepřetržitě. Poměr rolí odpovídá realitě: většina lidí nakupuje. Čistá DB = před každým scénářem stejná výchozí data, aby šly scénáře porovnat. Baseline 5 VU je klidový stav pro srovnání, load 50 VU očekávaný provoz, stress do 400 VU je přes dvojnásobek limitu 150 procesů Apache.]`,
   },
 
   {
     id: 'vysledky',
     cls: 'paper',
-    section: '02 · Zátěž',
+    section: '02 Zátěž',
     tr: 'slide',
     sec: 29,
     html: `
-<p class="kicker" style="left:128px;top:150px;width:900px">Výsledky · odezva u klienta (k6)</p>
+<p class="kicker" style="left:128px;top:150px;width:900px">Výsledky | odezva u klienta (k6)</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Do 50 uživatelů beze změny, pak timeouty</h2>
 <table class="tbl" style="left:128px;top:320px;width:1664px">
   <tr><th style="width:250px">Scénář</th><th style="width:250px">Požadavků</th><th style="width:220px">P50</th><th style="width:250px">P95</th><th>Výsledek</th></tr>
@@ -280,24 +279,24 @@ export const slides = [
   {
     id: 'stopy',
     cls: 'paper',
-    section: '02 · Zátěž',
+    section: '02 Zátěž',
     tr: 'slide',
     sec: 39,
     html: `
-<p class="kicker" style="left:128px;top:150px;width:900px">Baseline a load · co ukázal monitoring</p>
+<p class="kicker" style="left:128px;top:150px;width:900px">Baseline a load | co ukázal monitoring</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Tři stopy ještě před stress testem</h2>
 <div class="panel" style="left:128px;top:320px;width:530px;height:360px">
-  <p class="n">01  N+1</p>
+  <p class="n">N+1</p>
   <p class="display" style="font-size:110px;line-height:1;margin-top:20px"><span data-count>18</span>–<span data-count>23</span></p>
   <p class="small" style="margin-top:18px">SQL dotazů na jeden výpis objednávek. Ostatní endpointy 3.</p>
 </div>
 <div class="panel" style="left:695px;top:320px;width:530px;height:360px">
-  <p class="n">02  přihlášení</p>
+  <p class="n">přihlášení</p>
   <p class="display" style="font-size:110px;line-height:1;margin-top:20px"><span data-count>46</span> ms</p>
   <p class="small" style="margin-top:18px">bcrypt, dvacetkrát dražší než běžný požadavek.</p>
 </div>
 <div class="panel" style="left:1262px;top:320px;width:530px;height:360px">
-  <p class="n">03  procesy Apache</p>
+  <p class="n">procesy Apache</p>
   <p class="display plum" style="font-size:110px;line-height:1;margin-top:20px"><span data-count>53</span>/150</p>
   <p class="small" style="margin-top:18px">obsazených při 50 VU, přitom CPU webu jen 5–17 %.</p>
 </div>
@@ -308,11 +307,11 @@ export const slides = [
   {
     id: 'stress',
     cls: 'paper',
-    section: '02 · Zátěž',
+    section: '02 Zátěž',
     tr: 'slide',
     sec: 53,
     html: `
-<p class="kicker" style="left:128px;top:150px;width:900px">Stress test · 6. 12. 12:28–12:49</p>
+<p class="kicker" style="left:128px;top:150px;width:900px">Stress test | 6. 12. 12:28–12:49</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Strop ~175 req/s při 150 uživatelích</h2>
 <svg aria-label="Propustnost serveru podle počtu uživatelů: 58, 115 a 166 požadavků za sekundu při 50, 100 a 150 uživatelích, pak se zastaví na 170 až 178 až do 428 uživatelů" style="left:128px;top:300px" width="1664" height="520" viewBox="0 0 1664 520">
   ${stressGrid}
@@ -323,7 +322,7 @@ export const slides = [
 </svg>
 <svg data-step="1" aria-label="Svislá čára u 150 uživatelů: obsazeno všech 150 procesů Apache" style="left:128px;top:300px" width="1664" height="520" viewBox="0 0 1664 520">
   <line x1="${sx(150)}" y1="40" x2="${sx(150)}" y2="470" stroke="${C.plum}" stroke-width="4" stroke-dasharray="10 8"/>
-  <text x="${sx(150) + 16}" y="70" fill="${C.plum}" font-size="22" font-weight="600" ${MONO}>150/150 PROCESŮ APACHE · CPU JEN 38 %</text>
+  <text x="${sx(150) + 16}" y="70" fill="${C.plum}" font-size="22" font-weight="600" ${MONO}>150/150 PROCESŮ APACHE, CPU JEN 38 %</text>
 </svg>
 <p class="body" data-step="2" style="left:128px;top:860px;width:1664px"><span class="mark">Server: 0× 5xx, P95 11 ms.</span> Klient: <b class="plum">2 673 timeoutů</b>. Fronta před Apachem není v trasách vidět.</p>`,
     notes: `A to se potvrdilo. Propustnost roste a ==u sto padesáti uživatelů se zastaví kolem sto sedmdesáti pěti požadavků za sekundu==, i když uživatelů přibývá. ==Maximální udržitelná zátěž je tedy asi sto padesát souběžných uživatelů.== [KLIK] Všech ==sto padesát procesů je obsazených, procesor na 38 procentech==. Výkon to není. [KLIK] A nejdůležitější: ==server nezaznamenal žádnou chybu, k6 přitom 2 673 timeoutů==. Požadavek čekající ve frontě Apache se do PHP nedostane, takže ==ho trasy nevidí==. [POZNÁMKA: CPU 38 % je v měřítku Dockeru, kde 100 % = 1 jádro a web má 2 jádra (max 200 %). Využitá byla tedy zhruba pětina výkonu. Proč server timeouty nevidí: požadavek čeká ve frontě spojení Apache, a když se procesy neuvolní do 30 s, klient ho vzdá. Do PHP se vůbec nedostane, takže pro něj nevznikne span ani log. 2 673 timeoutů ze 187 092 požadavků = 1,4 %. Náprava: kratší KeepAliveTimeout, víc procesů (paměti je dost, 338 MB z 1 GB) nebo mpm_event s PHP-FPM.]`,
@@ -332,16 +331,16 @@ export const slides = [
   {
     id: 'spike',
     cls: 'dark',
-    section: '02 · Zátěž',
+    section: '02 Zátěž',
     tr: 'zoom',
     sec: 31,
     html: `
-<p class="kicker" style="left:128px;top:150px;width:900px">Spike test · 10 → 300 → 10 uživatelů</p>
+<p class="kicker" style="left:128px;top:150px;width:900px">Spike test | 10 → 300 → 10 uživatelů</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px;color:${C.onDark}">Náraz zvládnutý, přihlášení ne</h2>
 <svg aria-label="P95 na serveru po 30 s: před nárazem 5 ms, při nárazu 491 ms, pak 46, 16 a znovu 5 ms" style="left:128px;top:330px" width="900" height="400" viewBox="0 0 900 400">
   <line x1="20" y1="330" x2="880" y2="330" stroke="${C.onDarkMuted}" stroke-opacity=".6" stroke-width="2"/>
   ${spikeBars}
-  <text x="20" y="380" fill="${C.onDarkMuted}" font-size="19" ${MONO}>P95 NA SERVERU [MS] · OKNA PO 30 S</text>
+  <text x="20" y="380" fill="${C.onDarkMuted}" font-size="19" ${MONO}>P95 NA SERVERU V MS, JEDEN SLOUPEC = 30 S</text>
 </svg>
 <div style="left:1100px;top:330px;width:692px;display:flex;flex-direction:column;gap:36px">
   <div><p class="display amber" style="font-size:96px;line-height:1"><span data-count>711</span> ms</p><p class="small muted" style="margin-top:6px">P95 přihlášení při nárazu (v klidu 50 ms)</p></div>
@@ -364,11 +363,11 @@ export const slides = [
   {
     id: 'restler',
     cls: 'paper',
-    section: '03 · Fuzzing',
+    section: '03 Fuzzing',
     tr: 'slide',
     sec: 40,
     html: `
-<p class="kicker" style="left:128px;top:150px;width:900px">RESTler 9.3 · konfigurace</p>
+<p class="kicker" style="left:128px;top:150px;width:900px">RESTler 9.3 | konfigurace</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Pokrytí z 9 na 19 operací z 21</h2>
 <p class="chip" style="left:128px;top:310px">compile → test → fuzz-lean → fuzz 30 min</p>
 <p class="display teal" style="left:128px;top:400px;width:620px;font-size:200px;line-height:1"><span data-count>19</span>/21</p>
@@ -386,11 +385,11 @@ export const slides = [
   {
     id: 'fuzzing',
     cls: 'paper',
-    section: '03 · Fuzzing',
+    section: '03 Fuzzing',
     tr: 'slide',
     sec: 42,
     html: `
-<p class="kicker" style="left:128px;top:150px;width:900px">Průběh fuzzingu · 7. 12., 30 minut</p>
+<p class="kicker" style="left:128px;top:150px;width:900px">Průběh fuzzingu | 7. 12., 30 minut</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">10 140 požadavků, žádná 5xx</h2>
 <svg aria-label="Odpovědi API během fuzzingu: 400 šest tisíc stokrát, 200, 201, 422, 404, 403, 401, 414, 204 a chyba serveru 5xx nula" style="left:128px;top:320px" width="900" height="450" viewBox="0 0 900 450">${codeBars}</svg>
 <div class="panel" style="left:1100px;top:320px;width:692px;height:200px">
@@ -407,7 +406,7 @@ export const slides = [
   {
     id: 'chyby',
     cls: 'paper',
-    section: '03 · Fuzzing',
+    section: '03 Fuzzing',
     tr: 'slide',
     sec: 98,
     html: `
@@ -424,7 +423,7 @@ export const slides = [
   <p class="title" style="font-size:44px;margin-top:14px">catch (PDOException) v modelu Order nic nechytí</p>
   <p class="small" style="margin-top:20px">Soubor je v namespace a chybí <b>use PDOException</b>. Při chybě DB se neprovede rollback, klient dostane 500.</p>
 </div>
-<p class="body" data-step="2" style="left:128px;top:850px;width:1664px">K tomu výkon: <b>strop 150 uživatelů</b> · <b>hromadné přihlášení</b> · <b>N+1</b> u výpisu objednávek.</p>`,
+<p class="body" data-step="2" style="left:128px;top:850px;width:1664px">K tomu výkon: <b>strop 150 uživatelů</b>, <b>hromadné přihlášení</b> a <b>N+1</b> u výpisu objednávek.</p>`,
     notes: `Skutečnou chybu našla až ==kontrola dat: po přerušeném fuzzingu deset objednávek bez položek==. Po plném běhu nula, protože ==RESTler po sobě uklidil==. Příčina je kaskádové mazání, ukážu to. [UKÁZKA asi 45 s, produkt a objednávka jsou připravené předem: 1) v terminálu consistency.sql → 0; 2) Swagger jako dodavatel: DELETE /products/{id} → 204; 3) znovu consistency.sql → 1.] Kontrola nula. Smažu produkt, ==API vrátí 204==, a kontrola jedna: ==objednávka za sto padesát korun bez položek==. [KLIK] Druhou chybu jsem našel v kódu: ==catch na PDOException nic nechytí==, chybí import, takže se neprovede rollback. [KLIK] K tomu tři výkonové problémy z předchozí části. [POZNÁMKA: ON DELETE CASCADE = při smazání produktu databáze sama smaže i řádky, které na něj odkazují (položky objednávek). Úklid (GC) RESTleru na konci smaže objekty, které vytvořil, včetně objednávek, proto po plném běhu chyba zmizela. Druhá chyba: soubor je v namespace App\\Models, takže PDOException bez use se hledá jako App\\Models\\PDOException, která neexistuje, a catch nic nezachytí. Oprava: ON DELETE RESTRICT nebo soft delete produktu a 409 v API; u výjimky doplnit use PDOException.]`,
   },
 
