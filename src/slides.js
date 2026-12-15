@@ -182,7 +182,7 @@ export const slides = [
   <path d="M800,490 L1090,490 L1090,312" stroke="${C.teal}" stroke-width="3" fill="none" stroke-dasharray="10 8" marker-end="url(#ap)"/>
   <path d="M1260,215 L1358,215" stroke="${C.teal}" stroke-width="3" fill="none" marker-end="url(#ap)"/>
   <path d="M1512,280 L1512,398" stroke="${C.teal}" stroke-width="3" fill="none" marker-end="url(#ap)"/>
-  <text x="560" y="12" fill="${C.teal}" font-size="19" ${MONO}>průběh zátěže k6 (OTLP)</text>
+  <text x="560" y="50" fill="${C.teal}" font-size="19" ${MONO}>průběh zátěže k6 (OTLP)</text>
   <text x="812" y="200" fill="${C.teal}" font-size="19" ${MONO}>OTLP</text>
   <text x="812" y="246" fill="${C.teal}" font-size="19" ${MONO}>trasy</text>
   <text x="812" y="270" fill="${C.teal}" font-size="19" ${MONO}>+ logy</text>
