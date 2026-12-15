@@ -1,0 +1,22 @@
+{
+  "name": "pte-prezentace",
+  "version": "1.0.0",
+  "description": "KIV/PTE (ZČU FAV), 2. samostatná práce: monitoring, zátěž a fuzzing aplikace Délicious",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "scenar": "node scripts/scenar.mjs",
+    "scenar:pdf": "node scripts/scenar-pdf.mjs"
+  },
+  "devDependencies": {
+    "vite": "5.4.11"
+  },
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0"
+  }
+}

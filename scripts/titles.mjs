@@ -1,0 +1,22 @@
+// Názvy slidů pro scénář (Markdown i PDF).
+export const titles = {
+  cover: 'Úvod',
+  teze: 'Výsledek v kostce',
+  d1: 'Předěl: Aplikace a monitoring',
+  aplikace: 'Testovaná aplikace a REST API',
+  architektura: 'Architektura',
+  monitoring: 'Monitoring a dashboard (ukázka v Kibaně)',
+  d2: 'Předěl: Zátěž',
+  scenare: 'Zátěžové scénáře',
+  vysledky: 'Přehled výsledků',
+  stopy: 'Baseline a load: tři stopy',
+  stress: 'Stress test: bod zlomu (ukázka v Kibaně)',
+  spike: 'Spike test',
+  d3: 'Předěl: Fuzzing',
+  restler: 'RESTler: konfigurace a pokrytí',
+  fuzzing: 'Průběh fuzzingu',
+  chyby: 'Nalezené chyby a reprodukce (živá ukázka)',
+  'monitoring-pomohl': 'Jak monitoring pomohl',
+  limity: 'Limity testování a návrhy na zlepšení',
+  zaver: 'Závěr',
+};

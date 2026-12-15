@@ -1,0 +1,24 @@
+<section class="study">
+  <p class="eyebrow">Příloha</p>
+  <h1>Příprava a otázky</h1>
+  <h2>Před prezentací (15 minut předem)</h2>
+  <ol>
+    <li>Docker Desktop zapnutý; ve složce semestrálky <b>docker compose up -d</b> (nikdy ne <b>down -v</b> – smazala by se naměřená data).</li>
+    <li>V prohlížeči otevřené záložky z PREDVEDENI.md: <b>Load, Stress, Spike, Fuzzing</b> a <b>Swagger</b> (localhost:8080/api-docs.html), každá jednou načtená.</li>
+    <li>pwsh otevřený ve složce semestrálky kvůli živé ukázce chyby (slide 16).</li>
+    <li>Nabíječka, režim Nerušit, prezentace na celou obrazovku (F), řečník v druhém okně (P).</li>
+    <li>Záloha: screenshoty grafů stressu, spiku a fuzzingu.</li>
+    <li>Po živé ukázce obnovit DB: <b>docker compose rm -sf db; docker volume rm pte-foodapp_db-data; docker compose up -d</b>.</li>
+  </ol>
+  <h2>Možné otázky</h2>
+  <dl class="qa">
+    <dt>Proč Kibana, a ne Grafana?</dt><dd>Kibanu jsme používali na cvičení i v 1. projektu. Data jdou přes OpenTelemetry do Elasticsearch, Grafana by se dala napojit na stejná data bez změny aplikace.</dd>
+    <dt>Proč vlastní instrumentace, a ne oficiální SDK?</dt><dd>Oficiální PHP SDK potřebuje rozšíření a Composer balíčky. Moje knihovna běží bez nich v Dockeru i v XAMPPu, formát je ověřený proti protobuf schématu OTLP.</dd>
+    <dt>Neovlivňuje měření samotný monitoring?</dt><dd>Trochu: export přidá asi 1 ms na požadavek a Elasticsearch běží na stejném notebooku (ve špičce až 86 % CPU). Proto beru jako výsledek poměry a bod zlomu, ne absolutní čísla.</dd>
+    <dt>Proč právě 150 uživatelů?</dt><dd>Výchozí MaxRequestWorkers v Apache prefork je 150. Každé keep-alive spojení drží jeden proces, 151. uživatel čeká ve frontě.</dd>
+    <dt>Jak byste strop zvedli?</dt><dd>mpm_event + PHP-FPM, kratší KeepAliveTimeout, případně víc procesů – web při stressu využil jen 338 MB z 1 GB.</dd>
+    <dt>Proč jste kaskádové mazání neopravil?</dt><dd>Je to nález testování a chtěl jsem ho ukázat. Oprava: ON DELETE RESTRICT nebo soft delete, v API odpověď 409.</dd>
+    <dt>Proč RESTler nepokryl všech 21 operací?</dt><dd>Odhlášení a smazání uživatele jsou vyřazené záměrně (zneplatnilo by token / smazalo testovacího uživatele). Ve fuzz režimu navíc RESTler často objednával produkt, který sám smazal.</dd>
+    <dt>Kde jsou naměřená data?</dt><dd>k6/results (souhrny k6 a exporty z Elasticsearch), VYSLEDKY.md a grafy v Kibaně.</dd>
+  </dl>
+</section>
