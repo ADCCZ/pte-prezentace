@@ -380,7 +380,7 @@ export const slides = [
   <tr><td>registrace podruhé 409</td><td>create_once</td></tr>
   <tr><td>limit=0 → 400</td><td>vlastní slovník hodnot</td></tr>
 </table>`,
-    notes: `RESTler od Microsoftu si z OpenAPI vygeneruje gramatiku a skládá posloupnosti požadavků s nesmyslnými daty. Nejdřív jsem pustil ==základní fuzz-lean==, pak ==půl hodiny hlubšího fuzzingu se závislostmi mezi operacemi==. ==První test pokryl jen 9 z 21 operací==, chyba byla v mém popisu, ne v API. Po doplnění slovníku a závislostí ==19 z 21==, dvě jsem vyřadil záměrně.`,
+    notes: `RESTler od Microsoftu si z OpenAPI vygeneruje gramatiku a skládá posloupnosti požadavků s nesmyslnými daty. Nejdřív jsem pustil ==základní fuzz-lean==, pak ==půl hodiny hlubšího fuzzingu se závislostmi mezi operacemi==. ==První test pokryl jen 9 z 21 operací==, chyba byla v mém popisu, ne v API. Po doplnění slovníku a závislostí ==19 z 21==, dvě jsem vyřadil záměrně. [POZNÁMKA, jen pokud se zeptají proč: logout by zneplatnil token fuzzeru a všechno další by skončilo na 401. Smazání uživatele by odstranilo testovací účet dřív, než se na něm otestuje čtení a úprava (při úklidu na konci se stejně zavolá, 31× bez 5xx). Obě operace pokrývá tools/api_e2e.py, 94 kontrol všech operací.]`,
   },
 
   {

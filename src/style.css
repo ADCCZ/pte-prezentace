@@ -386,3 +386,6 @@ mark.hl { background: rgba(232, 121, 74, 0.28); color: inherit; border-bottom: 2
     color: var(--on-dark-muted);
   }
 }
+
+/* pokyny v hranatých závorkách (neříkat nahlas) */
+.note-i { display: block; margin: 6px 0; padding-left: 12px; border-left: 2px solid var(--dark-line); font-size: 0.82em; font-style: italic; color: var(--on-dark-muted); }
