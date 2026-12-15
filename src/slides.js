@@ -485,7 +485,7 @@ export const slides = [
   <div><p class="display amber" style="font-size:80px;line-height:1"><span data-count>2</span> chyby</p><p class="small muted" style="margin-top:8px">v kódu a v datech</p></div>
   <div><p class="display amber" style="font-size:80px;line-height:1"><span data-count>3</span> strany</p><p class="small muted" style="margin-top:8px">měření: aplikace, server, klient</p></div>
 </div>
-<p class="italic" style="left:128px;top:880px;width:1664px;font-size:56px;color:${C.onDark}">Děkuji za pozornost. Otázky?</p>`,
+<p class="italic" style="left:128px;top:880px;width:1664px;font-size:56px;color:${C.onDark}">Děkuji za pozornost.</p>`,
     notes: `Shrnuto: ==nula odpovědí 5xx ve všech testech==, limity jsou v konfiguraci serveru a v integritě dat. A z monitoringu si odnáším, že ==jedna strana nestačí==. Děkuju, rád odpovím na otázky.`,
   },
 ];
