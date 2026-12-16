@@ -15,7 +15,7 @@
   <h2>15 minut před</h2>
   <ol>
     <li><b>Docker:</b> Docker Desktop, pak v PowerShellu<br><code>cd D:\ZCU\1.semestr\PTE\semestral\pte-semestral-2</code><br><code>docker compose up -d</code><br><code>docker compose ps</code> → web, db, elasticsearch <i>healthy</i>. Nikdy <code>down -v</code>, smazalo by naměřená data.</li>
-    <li><b>Konzistence:</b> <code>Get-Content tools\consistency.sql | docker compose exec -T db mariadb -uroot -proot foodapp</code><br>První číslo (objednávky bez položek) = <b>0</b>. Jinak zbytek po zkoušce, reset DB:<br><code>docker compose rm -sf db; docker volume rm pte-foodapp_db-data; docker compose up -d</code>, asi minuta, znovu kontrola. PowerShell zůstává otevřený, na slidu 16 jen šipka nahoru.</li>
+    <li><b>Reset DB, vždy</b> (ať v ní nejsou zbytky ze zkoušek, jinak smazání produktu vyprázdní víc objednávek a kontrola ukáže víc než 1):<br><code>docker compose rm -sf db; docker volume rm pte-foodapp_db-data; docker compose up -d</code>, asi minuta.<br>Pak kontrola <code>Get-Content tools\consistency.sql | docker compose exec -T db mariadb -uroot -proot foodapp</code> → první číslo (objednávky bez položek) = <b>0</b>. PowerShell zůstává otevřený, na slidu 16 jen šipka nahoru.</li>
     <li><b>Kibana:</b> dashboard → řádek <b>Scénáře</b> → <b>Load</b>. Počkat na grafy, jednou dolů k tabulce <i>Endpointy</i> a zpět nahoru. Horní lišta bez filtru, časový rozsah nastaví odkaz.</li>
     <li><b>Swagger</b> (<code>http://localhost:8080/api-docs.html</code>), ukázka chyby:
       <ol type="a">
@@ -23,7 +23,7 @@
         <li><i>POST /products</i> <code>{"name":"Demo pizza","price":150}</code> → 201, zapsat <code>product_id</code>.</li>
         <li>Authorize → Logout, login <code>zakaznik@test.cz</code> (stejné heslo) → Authorize.</li>
         <li><i>POST /orders</i> <code>{"items":[{"product_id":ID,"quantity":1}],"delivery_address":"Univerzitní 8, Plzeň","phone":"+420777123456"}</code> → 201, zapsat <code>order_id</code>. Množství 1, ať cena sedí na 150 Kč.</li>
-        <li>Authorize → Logout, login <code>admin@test.cz</code> (stejné heslo) → Authorize. Admin smí smazat produkt i zobrazit objednávku. Dodavatel by ji po smazání neviděl (403).</li>
+        <li>Authorize → Logout, login <code>admin@test.cz</code> (stejné heslo) → Authorize. Admin smí smazat produkt i zobrazit objednávku. Dodavatel by ji po smazání neviděl (404).</li>
         <li>Připravit dvě operace: <i>DELETE /products/{productId}</i> → Try it out → ID produktu; <i>GET /orders/{orderId}</i> → Try it out → ID objednávky. Execute až živě na slidu 16, nejdřív DELETE, pak GET.</li>
       </ol>
     </li>
