@@ -7,7 +7,7 @@
   <ol>
     <li>Otevři webovou prezentaci (adresa z Vercelu), vyzkoušej <b>F</b> (celá obrazovka) a <b>P</b> (režim řečníka s textem a časovačem v druhém okně).</li>
     <li>Záloha bez internetu: v prezentaci otevři adresu s <b>/?print</b> na konci → Ctrl+P → Uložit jako PDF (bez okrajů, s grafikou na pozadí).</li>
-    <li>Ulož si do záložek prohlížeče odkazy na Kibanu z tabulky níže (hlavně <b>Load</b>).</li>
+    <li>Nahraj do Kibany novou verzi dashboardu (nahoře má řádek <b>Scénáře</b> s odkazy Baseline, Load, Stress, Spike, Soak a Fuzzing): při běžícím Dockeru <code>python kibana\setup.py</code>. Pak otevři dashboard a jednou klikni na každý scénář.</li>
     <li>Záložní screenshoty pro případ, že Docker na místě nepojede: dashboard Load (graf provozu + tabulka <i>Endpointy</i>) a výstup kontroly konzistence.</li>
     <li>Jednou to projdi nahlas se stopkami včetně obou ukázek. Cíl 10–12 minut. Když budeš nad 12, zkrať ukázku v Kibaně na samotnou tabulku <i>Endpointy</i>.</li>
   </ol>
@@ -16,7 +16,7 @@
   <ol>
     <li><b>Docker:</b> spusť Docker Desktop a počkej, až naběhne. V PowerShellu:<br><code>cd D:\ZCU\1.semestr\PTE\semestral\pte-semestral-2</code><br><code>docker compose up -d</code><br><code>docker compose ps</code> → web, db a elasticsearch <i>healthy</i>. Nikdy ne <code>down -v</code>, smazala by se naměřená data.</li>
     <li><b>Kontrola dat:</b> ve stejném okně spusť<br><code>Get-Content tools\consistency.sql | docker compose exec -T db mariadb -uroot -proot foodapp</code><br>První číslo (objednávky bez položek) musí být <b>0</b>. Když není (zbytek po zkoušce), obnov databázi:<br><code>docker compose rm -sf db; docker volume rm pte-foodapp_db-data; docker compose up -d</code>, počkej asi minutu a kontrolu spusť znovu. Okno nech otevřené: na prezentaci příkaz vrátíš šipkou nahoru.</li>
-    <li><b>Kibana:</b> otevři záložku <b>Load</b>, počkej, až se načtou všechny grafy, jednou sjeď na tabulku <i>Endpointy</i> a vrať se nahoru.</li>
+    <li><b>Kibana:</b> otevři dashboard a v řádku <b>Scénáře</b> klikni na <b>Load</b> (nebo použij odkaz níže), počkej, až se načtou všechny grafy, jednou sjeď na tabulku <i>Endpointy</i> a vrať se nahoru.</li>
     <li><b>Swagger</b> (<code>http://localhost:8080/api-docs.html</code>), připrav ukázku chyby:
       <ol type="a">
         <li><i>POST /auth/login</i> → <code>{"email":"dodavatel@test.cz","password":"heslo123"}</code> → zkopíruj <code>token</code> → tlačítko <b>Authorize</b> → vlož token.</li>
