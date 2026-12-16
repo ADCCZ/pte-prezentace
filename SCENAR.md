@@ -18,7 +18,7 @@ V prezentaci otevře klávesa **P** režim řečníka s tímto textem, časovač
 
 *0:35–0:59, cca 24 s*
 
-Výsledek předem: **aplikace ani jednou nespadla**, nula odpovědí 5xx. Limity má jinde: **v konfiguraci webového serveru** kolem sto padesáti uživatelů a **v integritě dat**. `[KLIK]` Aplikace drží, nedrží server a data. [5xx = chyba serveru (např. 500 Internal Server Error), tedy skutečná chyba aplikace. 4xx = API odmítlo neplatný vstup, to je správné chování. Integrita dat = data v databázi si neodporují (objednávka má položky, součet sedí), podrobně slide 16.]
+Výsledek předem: **aplikace ani jednou nespadla**, nula odpovědí 5xx. Limity má jinde: **v konfiguraci webového serveru** kolem sto padesáti uživatelů a **v integritě dat**. `[KLIK]` Aplikace drží, nedrží server a data. [5xx = chyba serveru (např. 500 Internal Server Error), tedy skutečná chyba aplikace. 4xx = API odmítlo neplatný vstup, to je správné chování. Integrita dat = data v databázi si neodporují (objednávka má položky, součet sedí), podrobně slide 16.] [Kdyby se ptali na 5xx v dashboardu za celý den: tři odpovědi 503 na /api/v1/health kolem 12:00, 12:20 a 12:50. To je health check během restartu databáze mezi scénáři (run_all.ps1, Reset-Db), mimo samotné testy. /health při nedostupné DB schválně vrací 503.]
 
 ## 03 Předěl: Aplikace a monitoring
 

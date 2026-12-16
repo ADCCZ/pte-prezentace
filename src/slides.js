@@ -121,7 +121,7 @@ export const slides = [
   <p class="body" style="margin-top:24px"><b>Integrita dat:</b> smazání produktu potichu mění staré objednávky.</p>
 </div>
 <p class="italic" data-step="1" style="left:128px;top:760px;width:1664px;font-size:72px;line-height:1.1">Aplikace drží. <span class="plum">Nedrží server a data.</span></p>`,
-    notes: `Výsledek předem: ==aplikace ani jednou nespadla==, nula odpovědí 5xx. Limity má jinde: ==v konfiguraci webového serveru== kolem sto padesáti uživatelů a ==v integritě dat==. [KLIK] Aplikace drží, nedrží server a data. [5xx = chyba serveru (např. 500 Internal Server Error), tedy skutečná chyba aplikace. 4xx = API odmítlo neplatný vstup, to je správné chování. Integrita dat = data v databázi si neodporují (objednávka má položky, součet sedí), podrobně slide 16.]`,
+    notes: `Výsledek předem: ==aplikace ani jednou nespadla==, nula odpovědí 5xx. Limity má jinde: ==v konfiguraci webového serveru== kolem sto padesáti uživatelů a ==v integritě dat==. [KLIK] Aplikace drží, nedrží server a data. [5xx = chyba serveru (např. 500 Internal Server Error), tedy skutečná chyba aplikace. 4xx = API odmítlo neplatný vstup, to je správné chování. Integrita dat = data v databázi si neodporují (objednávka má položky, součet sedí), podrobně slide 16.] [Kdyby se ptali na 5xx v dashboardu za celý den: tři odpovědi 503 na /api/v1/health kolem 12:00, 12:20 a 12:50. To je health check během restartu databáze mezi scénáři (run_all.ps1, Reset-Db), mimo samotné testy. /health při nedostupné DB schválně vrací 503.]`,
   },
 
   {

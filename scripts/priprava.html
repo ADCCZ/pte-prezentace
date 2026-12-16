@@ -9,6 +9,7 @@
     <dt>Jak byste strop zvedli?</dt><dd>mpm_event + PHP-FPM, kratší KeepAliveTimeout, případně víc procesů – web při stressu využil jen 338 MB z 1 GB.</dd>
     <dt>Proč jste kaskádové mazání neopravil?</dt><dd>Je to nález testování a chtěl jsem ho ukázat. Oprava: ON DELETE RESTRICT nebo soft delete, v API odpověď 409.</dd>
     <dt>Proč RESTler nepokryl všech 21 operací?</dt><dd>Odhlášení a smazání uživatele jsou vyřazené záměrně (zneplatnilo by token / smazalo testovacího uživatele). Ve fuzz režimu navíc RESTler často objednával produkt, který sám smazal.</dd>
+    <dt>V dashboardu jsou 5xx na /api/v1/health. Neříkal jste nula?</dt><dd>Tři odpovědi 503 kolem 12:00, 12:20 a 12:50, mimo testy. Mezi scénáři skript obnovuje databázi a každé 3 s se ptá /health, jestli už běží. Dokud DB nenaběhne, health správně hlásí 503. V časovém rozsahu každého testu je 0× 5xx.</dd>
     <dt>Kde jsou naměřená data?</dt><dd>k6/results (souhrny k6 a exporty z Elasticsearch), VYSLEDKY.md a grafy v Kibaně.</dd>
   </dl>
 </section>
