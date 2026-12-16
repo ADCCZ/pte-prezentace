@@ -389,3 +389,6 @@ mark.hl { background: rgba(232, 121, 74, 0.28); color: inherit; border-bottom: 2
 
 /* pokyny v hranatých závorkách (neříkat nahlas) */
 .note-i { display: block; margin: 6px 0; padding-left: 12px; border-left: 2px solid var(--dark-line); font-size: 0.82em; font-style: italic; color: var(--on-dark-muted); }
+/* živé ukázky v poznámkách řečníka */
+.demo-i { display: block; margin: 8px 0; padding: 8px 12px; background: rgba(58, 77, 57, 0.45); border-left: 4px solid #8fae86; font-size: 0.9em; color: var(--on-dark); }
+.demo-i b { font: 600 0.75em var(--mono); color: #b9d3ae; margin-right: 6px; }

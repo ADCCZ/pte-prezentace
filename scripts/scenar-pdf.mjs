@@ -44,7 +44,7 @@ const sections = slides
     const parts = esc(s.notes).split('[KLIK]');
     const paras = parts
       .map((p, k) => {
-        const txt = p.trim().replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\[([^\]]+)\]/g, '<span class="note">$1</span>');
+        const txt = p.trim().replace(/==(.+?)==/g, '<mark>$1</mark>').replace(/\[Ukázka ([^\]]+)\]/g, '<span class="demo"><b>▶ Živá ukázka</b> $1</span>').replace(/\[([^\]]+)\]/g, '<span class="note">$1</span>');
         return `<p>${k ? '<span class="klik">▶ KLIK</span> ' : ''}${txt}</p>`;
       })
       .join('');
@@ -54,7 +54,7 @@ const sections = slides
 <article class="slide">
   <div class="thumb"><img src="s${pad(i + 1)}.png" alt="Slide ${i + 1}"></div>
   <div class="text">
-    <div class="meta"><span class="no">${pad(i + 1)}</span><span class="time">${mmss(from)}–${mmss(t)}, asi ${s.sec} s</span></div>
+    <div class="meta"><span class="no">${pad(i + 1)}</span><span class="time">${mmss(from)}–${mmss(t)}, asi ${s.sec} s</span>${s.notes.includes('[Ukázka') ? '<span class="demo-tag">živá ukázka</span>' : ''}</div>
     <h2>${titles[s.id] || s.id}</h2>
     ${paras}
   </div>
@@ -88,7 +88,7 @@ const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
   .cover .sub { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 17pt; color: var(--amber); margin-top: 3pt; }
   .cover .who { margin-top: 10mm; display: flex; justify-content: space-between; font: 9pt 'JetBrains Mono', monospace; letter-spacing: .6pt; color: #A9A294; text-transform: uppercase; }
   .cover .who b { color: #EFEAE0; font-weight: 500; }
-  .legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-bottom: 8mm; }
+  .legend { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4mm; margin-bottom: 8mm; }
   .legend div { border: 1pt solid var(--line); padding: 3.2mm 3.6mm; font-size: 9.2pt; line-height: 1.4; }
   .legend b { display: block; font: 500 8pt 'JetBrains Mono', monospace; letter-spacing: .8pt; text-transform: uppercase; color: var(--teal); margin-bottom: 2pt; }
 
@@ -104,6 +104,9 @@ const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
   /* studijní příloha */
   .study { break-before: page; }
   .after-prep { break-after: page; }
+  .text .demo, .legend .demo { display: block; margin: 3pt 0 4pt; padding: 3pt 6pt; background: #DDE5D6; border-left: 3pt solid #3A4D39; font-size: 9pt; line-height: 1.45; color: #1C1B19; }
+  .demo b { font: 600 7.6pt 'JetBrains Mono', monospace; letter-spacing: .5pt; color: #3A4D39; margin-right: 3pt; }
+  .demo-tag { margin-left: 6pt; font: 600 7.4pt 'JetBrains Mono', monospace; color: #F4F1EA; background: #3A4D39; padding: 1pt 5pt; }
   .text .note, .legend .note { display: block; margin: 2pt 0 3pt; padding: 2pt 0 2pt 7pt; border-left: 2pt solid var(--line); font-size: 8.6pt; line-height: 1.4; font-style: italic; color: var(--muted); }
   .study.prep { break-before: auto; margin-top: 9mm; }
   .prep code { font: 8.4pt/1.5 'JetBrains Mono', monospace; background: #ECE7DC; padding: 0 2pt; overflow-wrap: anywhere; }
@@ -139,6 +142,7 @@ const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
   <div><b>Zvýraznění</b><mark>Klíčové věty</mark>, skoro doslova.</div>
   <div><b>Klik</b><span class="klik">▶ KLIK</span> posun o krok (šipka → nebo mezerník).</div>
   <div><b>Poznámky</b><span class="note">Šedá kurzíva: pro mě, nahlas se neříká.</span></div>
+  <div><b>Ukázka</b><span class="demo">Zelený blok: co živě proklikat.</span></div>
   <div><b>Čas</b>Plán od začátku, v režimu řečníka (P) i časovač.</div>
 </div>
 ${prep}
