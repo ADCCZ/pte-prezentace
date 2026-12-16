@@ -172,14 +172,14 @@ export const slides = [
     <marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${C.ink}"/></marker>
     <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${C.teal}"/></marker>
   </defs>
-  <path d="M300,120 L418,190" stroke="${C.ink}" stroke-width="3" fill="none" marker-end="url(#ai)"/>
-  <path d="M300,320 L418,250" stroke="${C.ink}" stroke-width="3" fill="none" marker-end="url(#ai)"/>
+  <path d="M300,130 L418,190" stroke="${C.ink}" stroke-width="3" fill="none" marker-end="url(#ai)"/>
+  <path d="M300,330 L418,250" stroke="${C.ink}" stroke-width="3" fill="none" marker-end="url(#ai)"/>
   <path d="M610,320 L610,418" stroke="${C.ink}" stroke-width="3" fill="none" marker-end="url(#ai)"/>
   <path d="M800,215 L918,215" stroke="${C.teal}" stroke-width="3" fill="none" marker-end="url(#ap)"/>
   <path d="M150,60 L150,20 L1090,20 L1090,118" stroke="${C.teal}" stroke-width="3" fill="none" stroke-dasharray="10 8" marker-end="url(#ap)"/>
   <path d="M800,490 L1090,490 L1090,312" stroke="${C.teal}" stroke-width="3" fill="none" stroke-dasharray="10 8" marker-end="url(#ap)"/>
   <path d="M1260,215 L1358,215" stroke="${C.teal}" stroke-width="3" fill="none" marker-end="url(#ap)"/>
-  <path d="M1512,280 L1512,398" stroke="${C.teal}" stroke-width="3" fill="none" marker-end="url(#ap)"/>
+  <path d="M1512,290 L1512,398" stroke="${C.teal}" stroke-width="3" fill="none" marker-end="url(#ap)"/>
   <text x="560" y="50" fill="${C.teal}" font-size="19" ${MONO}>průběh zátěže k6 (OTLP)</text>
   <text x="812" y="200" fill="${C.teal}" font-size="19" ${MONO}>OTLP</text>
   <text x="812" y="246" fill="${C.teal}" font-size="19" ${MONO}>trasy</text>
@@ -187,13 +187,13 @@ export const slides = [
   <text x="826" y="530" fill="${C.teal}" font-size="19" ${MONO}>metriky: CPU/RAM kontejnerů,</text>
   <text x="826" y="556" fill="${C.teal}" font-size="19" ${MONO}>procesy Apache, vlákna DB</text>
   <text x="626" y="378" fill="${C.muted}" font-size="19" ${MONO}>SQL</text>
-  ${box(0, 60, 300, 120, 'k6 2.3', ['generátor zátěže', '(Windows)'], C.ink, C.ink, C.onDark)}
-  ${box(0, 260, 300, 120, 'RESTler 9.3', ['fuzzer REST API', '(kontejner)'], C.ink, C.ink, C.onDark)}
+  ${box(0, 60, 300, 140, 'k6 2.3', ['generátor zátěže', '(Windows)'], C.ink, C.ink, C.onDark)}
+  ${box(0, 260, 300, 140, 'RESTler 9.3', ['fuzzer REST API', '(kontejner)'], C.ink, C.ink, C.onDark)}
   ${box(420, 120, 380, 200, 'web', ['Apache prefork, PHP 8.2', 'Délicious + REST API', 'instrumentace OTel', '2 CPU, 1 GB, 150 procesů'], C.paper, C.ink)}
   ${box(420, 420, 380, 140, 'MariaDB 10.11', ['1 CPU, 512 MB', 'max 151 spojení'], C.paper, C.ink)}
   ${box(920, 120, 340, 190, 'OTel Collector', ['contrib 0.145', 'příjem OTLP', '+ sběr metrik'], C.tealSoft, C.teal)}
-  ${box(1360, 150, 304, 130, 'Elasticsearch', ['traces, logs', 'a metrics'], C.tealSoft, C.teal)}
-  ${box(1360, 400, 304, 130, 'Kibana 8.19', ['dashboard,', 'Discover'], C.tealSoft, C.teal)}
+  ${box(1360, 150, 304, 140, 'Elasticsearch', ['traces, logs', 'a metrics'], C.tealSoft, C.teal)}
+  ${box(1360, 400, 304, 140, 'Kibana 8.19', ['dashboard,', 'Discover'], C.tealSoft, C.teal)}
 </svg>`,
     notes: `Všechno běží v Dockeru, ==web má dvě jádra a gigabajt paměti==. Zátěž posílá k6 z Windows, fuzzer RESTler z kontejneru. Aplikace posílá ==trasy a logy přes OpenTelemetry==, Collector přidá metriky kontejnerů, ==procesů Apache== a databáze a ukládá je do Elasticsearch. Místo Grafany ze zadání používám Kibanu z cvičení; ==díky OpenTelemetry by šla Grafana připojit bez změny aplikace==. [Collector je prostředník: přijímá data z aplikace a k6, sám sbírá metriky Dockeru, Apache a MariaDB a všechno posílá do Elasticsearch. Limity 2 jádra a 1 GB: aby aplikace měla pevně dané prostředky jako na serveru a měření šla zopakovat. OTLP = protokol OpenTelemetry pro přenos dat.]`,
   },
