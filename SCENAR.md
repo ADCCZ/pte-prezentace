@@ -4,7 +4,7 @@ Tučně jsou klíčové věty. Verze k tisku: SCENAR.pdf.
 
 2. samostatná práce KIV/PTE (Pokročilé testování), ZČU FAV, Oldřich Jan Švehla, prezentace 16. 12. 2026
 
-Plánovaná délka **10:53** (753 vyslovených slov; čas počítá s klidným tempem 90 slov za minutu, 2 s na každý klik a s oběma živými ukázkami (Kibana 40 s, Swagger 45 s)).
+Plánovaná délka **11:12** (759 vyslovených slov; čas počítá s klidným tempem 90 slov za minutu, 2 s na každý klik a s oběma živými ukázkami (Kibana 40 s, Swagger 45 s)).
 `[KLIK]` znamená posun na další krok (šipka → nebo mezerník).
 V prezentaci otevře klávesa **P** režim řečníka s tímto textem, časovačem a náhledem dalšího kroku.
 
@@ -12,7 +12,7 @@ V prezentaci otevře klávesa **P** režim řečníka s tímto textem, časovač
 
 *0:00–0:35, cca 35 s*
 
-[Předem: docker compose up -d, otevřená Kibana (Load) a Swagger, ve Swaggeru hotový produkt Demo pizza a objednávka. Viz Příprava na začátku.] Dobrý den, jmenuju se Oldřich Jan Švehla. Testoval jsem **svou semestrálku z KIV/WEB, rozvoz jídla Délicious**. Poslal jsem na ni **skoro tři sta tisíc požadavků** a půl hodiny ji rozbíjel fuzzer. Ukážu, kde se láme, co k tomu řekl monitoring, a **dvě chyby, o kterých jsem jako autor nevěděl**.
+[Předem: docker compose up -d, otevřená Kibana (Load) a Swagger, ve Swaggeru hotový produkt Demo pizza a objednávka, přihlášený admin, DELETE a GET předvyplněné. Viz Příprava na začátku.] Dobrý den, jmenuju se Oldřich Jan Švehla. Testoval jsem **svou semestrálku z KIV/WEB, rozvoz jídla Délicious**. Poslal jsem na ni **skoro tři sta tisíc požadavků** a půl hodiny ji rozbíjel fuzzer. Ukážu, kde se láme, co k tomu řekl monitoring, a **dvě chyby, o kterých jsem jako autor nevěděl**.
 
 ## 02 Výsledek v kostce
 
@@ -100,25 +100,25 @@ RESTler od Microsoftu si z OpenAPI vygeneruje gramatiku a skládá posloupnosti 
 
 ## 16 Nalezené chyby a reprodukce (živá ukázka)
 
-*7:57–9:35, cca 98 s*
+*7:57–9:54, cca 117 s*
 
-Skutečnou chybu našla až **kontrola dat: po přerušeném fuzzingu deset objednávek bez položek**. Po plném běhu nula, protože **RESTler po sobě uklidil**. Příčina je kaskádové mazání, ukážu to. [Ukázka asi 45 s, produkt a objednávka připravené předem. PowerShell: šipka nahoru, Enter → 0. Swagger: Execute u DELETE → 204. PowerShell: znovu → 1.] Kontrola nula. Smažu produkt, **API vrátí 204**, a kontrola jedna: **objednávka za sto padesát korun bez položek**. `[KLIK]` Druhou chybu jsem našel v kódu: **catch na PDOException nic nechytí**, chybí import, takže se neprovede rollback. `[KLIK]` K tomu tři výkonové problémy z předchozí části. [ON DELETE CASCADE = při smazání produktu databáze sama smaže i řádky, které na něj odkazují (položky objednávek). Úklid (GC) RESTleru na konci smaže objekty, které vytvořil, včetně objednávek, proto po plném běhu chyba zmizela. Druhá chyba: soubor je v namespace App\Models, takže PDOException bez use se hledá jako App\Models\PDOException, která neexistuje, a catch nic nezachytí. Oprava: ON DELETE RESTRICT nebo soft delete produktu a 409 v API; u výjimky doplnit use PDOException.]
+Skutečnou chybu našla až **kontrola dat: po přerušeném fuzzingu deset objednávek bez položek**. Po plném běhu nula, protože **RESTler po sobě uklidil**. Příčina je kaskádové mazání, ukážu to. [Ukázka asi 60 s, produkt a objednávka připravené předem, Swagger přihlášený jako admin. PowerShell: šipka nahoru, Enter → 0. Swagger: Execute u DELETE /products/{productId} → 204. Swagger: Execute u GET /orders/{orderId} → total_price 150, items prázdné. PowerShell: znovu → 1.] Kontrola nula. Smažu produkt, **API vrátí 204**. A teď ta objednávka: **cena pořád sto padesát korun, ale položky prázdné**. Kontrola teď hlásí jedna. `[KLIK]` Druhou chybu jsem našel v kódu: **catch na PDOException nic nechytí**, chybí import, takže se neprovede rollback. `[KLIK]` K tomu tři výkonové problémy z předchozí části. [ON DELETE CASCADE = při smazání produktu databáze sama smaže i řádky, které na něj odkazují (položky objednávek). Úklid (GC) RESTleru na konci smaže objekty, které vytvořil, včetně objednávek, proto po plném běhu chyba zmizela. Druhá chyba: soubor je v namespace App\Models, takže PDOException bez use se hledá jako App\Models\PDOException, která neexistuje, a catch nic nezachytí. Oprava: ON DELETE RESTRICT nebo soft delete produktu a 409 v API; u výjimky doplnit use PDOException.]
 
 ## 17 Jak monitoring pomohl
 
-*9:35–10:04, cca 29 s*
+*9:54–10:23, cca 29 s*
 
 **Monitoring neřekl jen že, ale proč**: spany SQL ukázaly N+1, procesy proti procesoru ukázaly, že **víc výkonu by nepomohlo**, a trace_id vedlo ke konkrétnímu požadavku. `[KLIK]` **Frontu před aplikací ale neviděl**, proto se musí měřit **server i klient**. [Slepé místo = fronta spojení před Apachem. Požadavek, který v ní čeká, ještě není v aplikaci, takže ho trasy nezaznamenají. Odhalí ho jen metrika obsazených procesů Apache (150/150) a měření na straně klienta (k6).]
 
 ## 18 Limity testování a návrhy na zlepšení
 
-*10:04–10:31, cca 27 s*
+*10:23–10:50, cca 27 s*
 
 Limity: **vše běželo na jednom notebooku**, takže platí poměry a bod zlomu, ne absolutní čísla. `[KLIK]` Opravil bych **nejdřív obě chyby v kódu**, pak **Apache v režimu event s PHP-FPM** a položky objednávek jedním dotazem. [Jeden notebook = k6, aplikace i monitoring si berou stejný procesor, takže absolutní čísla (175 req/s) platí jen tady. Platí ale poměry a příčina stropu. mpm_event = režim Apache, kde nečinné spojení nedrží proces. PHP-FPM = PHP běží ve vlastní skupině procesů, ne uvnitř Apache.]
 
 ## 19 Závěr
 
-*10:31–10:53, cca 22 s*
+*10:50–11:12, cca 22 s*
 
 Shrnuto: **nula odpovědí 5xx ve všech testech**, limity jsou v konfiguraci serveru a v integritě dat. A z monitoringu si odnáším, že **jedna strana nestačí**. Děkuju, rád odpovím na otázky.
 

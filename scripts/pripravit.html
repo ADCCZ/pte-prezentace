@@ -22,8 +22,9 @@
         <li>Dodavatel: <i>POST /auth/login</i> <code>{"email":"dodavatel@test.cz","password":"heslo123"}</code> → token → <b>Authorize</b>.</li>
         <li><i>POST /products</i> <code>{"name":"Demo pizza","price":150}</code> → 201, zapsat <code>product_id</code>.</li>
         <li>Authorize → Logout, login <code>zakaznik@test.cz</code> (stejné heslo) → Authorize.</li>
-        <li><i>POST /orders</i> <code>{"items":[{"product_id":ID,"quantity":1}],"delivery_address":"Univerzitní 8, Plzeň","phone":"+420777123456"}</code> → 201.</li>
-        <li>Zpět dodavatel (mazat smí jen vlastník) → <i>DELETE /products/{productId}</i> → Try it out → vyplněné ID. Execute až živě na slidu 16.</li>
+        <li><i>POST /orders</i> <code>{"items":[{"product_id":ID,"quantity":1}],"delivery_address":"Univerzitní 8, Plzeň","phone":"+420777123456"}</code> → 201, zapsat <code>order_id</code>. Množství 1, ať cena sedí na 150 Kč.</li>
+        <li>Authorize → Logout, login <code>admin@test.cz</code> (stejné heslo) → Authorize. Admin smí smazat produkt i zobrazit objednávku. Dodavatel by ji po smazání neviděl (403).</li>
+        <li>Připravit dvě operace: <i>DELETE /products/{productId}</i> → Try it out → ID produktu; <i>GET /orders/{orderId}</i> → Try it out → ID objednávky. Execute až živě na slidu 16, nejdřív DELETE, pak GET.</li>
       </ol>
     </li>
     <li><b>Okna pro Alt+Tab:</b> prezentace → Kibana → Swagger → PowerShell.</li>

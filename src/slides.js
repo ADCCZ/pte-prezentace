@@ -98,7 +98,7 @@ export const slides = [
 <p class="body" style="left:128px;top:520px;width:860px;color:${C.onDarkMuted}">OpenTelemetry a Kibana, pět scénářů v k6 a RESTler nad vlastní webovou aplikací.</p>
 <p class="label" style="left:128px;top:990px;width:800px;color:${C.onDark}">Oldřich Jan Švehla</p>
 <p class="label right" style="left:992px;top:990px;width:800px">16. 12. 2026</p>`,
-    notes: `[Předem: docker compose up -d, otevřená Kibana (Load) a Swagger, ve Swaggeru hotový produkt Demo pizza a objednávka. Viz Příprava na začátku.] Dobrý den, jmenuju se Oldřich Jan Švehla. Testoval jsem ==svou semestrálku z KIV/WEB, rozvoz jídla Délicious==. Poslal jsem na ni ==skoro tři sta tisíc požadavků== a půl hodiny ji rozbíjel fuzzer. Ukážu, kde se láme, co k tomu řekl monitoring, a ==dvě chyby, o kterých jsem jako autor nevěděl==.`,
+    notes: `[Předem: docker compose up -d, otevřená Kibana (Load) a Swagger, ve Swaggeru hotový produkt Demo pizza a objednávka, přihlášený admin, DELETE a GET předvyplněné. Viz Příprava na začátku.] Dobrý den, jmenuju se Oldřich Jan Švehla. Testoval jsem ==svou semestrálku z KIV/WEB, rozvoz jídla Délicious==. Poslal jsem na ni ==skoro tři sta tisíc požadavků== a půl hodiny ji rozbíjel fuzzer. Ukážu, kde se láme, co k tomu řekl monitoring, a ==dvě chyby, o kterých jsem jako autor nevěděl==.`,
   },
 
   {
@@ -408,7 +408,7 @@ export const slides = [
     cls: 'paper',
     section: '03 Fuzzing',
     tr: 'slide',
-    sec: 98,
+    sec: 117,
     html: `
 <p class="kicker" style="left:128px;top:150px;width:900px">Nalezené chyby a reprodukce</p>
 <h2 class="title" style="left:128px;top:196px;width:1664px">Dvě chyby, o kterých jsem nevěděl</h2>
@@ -424,7 +424,7 @@ export const slides = [
   <p class="small" style="margin-top:20px">Soubor je v namespace a chybí <b>use PDOException</b>. Při chybě DB se neprovede rollback, klient dostane 500.</p>
 </div>
 <p class="body" data-step="2" style="left:128px;top:850px;width:1664px">K tomu výkon: <b>strop 150 uživatelů</b>, <b>hromadné přihlášení</b> a <b>N+1</b> u výpisu objednávek.</p>`,
-    notes: `Skutečnou chybu našla až ==kontrola dat: po přerušeném fuzzingu deset objednávek bez položek==. Po plném běhu nula, protože ==RESTler po sobě uklidil==. Příčina je kaskádové mazání, ukážu to. [Ukázka asi 45 s, produkt a objednávka připravené předem. PowerShell: šipka nahoru, Enter → 0. Swagger: Execute u DELETE → 204. PowerShell: znovu → 1.] Kontrola nula. Smažu produkt, ==API vrátí 204==, a kontrola jedna: ==objednávka za sto padesát korun bez položek==. [KLIK] Druhou chybu jsem našel v kódu: ==catch na PDOException nic nechytí==, chybí import, takže se neprovede rollback. [KLIK] K tomu tři výkonové problémy z předchozí části. [ON DELETE CASCADE = při smazání produktu databáze sama smaže i řádky, které na něj odkazují (položky objednávek). Úklid (GC) RESTleru na konci smaže objekty, které vytvořil, včetně objednávek, proto po plném běhu chyba zmizela. Druhá chyba: soubor je v namespace App\\Models, takže PDOException bez use se hledá jako App\\Models\\PDOException, která neexistuje, a catch nic nezachytí. Oprava: ON DELETE RESTRICT nebo soft delete produktu a 409 v API; u výjimky doplnit use PDOException.]`,
+    notes: `Skutečnou chybu našla až ==kontrola dat: po přerušeném fuzzingu deset objednávek bez položek==. Po plném běhu nula, protože ==RESTler po sobě uklidil==. Příčina je kaskádové mazání, ukážu to. [Ukázka asi 60 s, produkt a objednávka připravené předem, Swagger přihlášený jako admin. PowerShell: šipka nahoru, Enter → 0. Swagger: Execute u DELETE /products/{productId} → 204. Swagger: Execute u GET /orders/{orderId} → total_price 150, items prázdné. PowerShell: znovu → 1.] Kontrola nula. Smažu produkt, ==API vrátí 204==. A teď ta objednávka: ==cena pořád sto padesát korun, ale položky prázdné==. Kontrola teď hlásí jedna. [KLIK] Druhou chybu jsem našel v kódu: ==catch na PDOException nic nechytí==, chybí import, takže se neprovede rollback. [KLIK] K tomu tři výkonové problémy z předchozí části. [ON DELETE CASCADE = při smazání produktu databáze sama smaže i řádky, které na něj odkazují (položky objednávek). Úklid (GC) RESTleru na konci smaže objekty, které vytvořil, včetně objednávek, proto po plném běhu chyba zmizela. Druhá chyba: soubor je v namespace App\\Models, takže PDOException bez use se hledá jako App\\Models\\PDOException, která neexistuje, a catch nic nezachytí. Oprava: ON DELETE RESTRICT nebo soft delete produktu a 409 v API; u výjimky doplnit use PDOException.]`,
   },
 
   {
