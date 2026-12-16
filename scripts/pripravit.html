@@ -1,37 +1,37 @@
 <section class="study prep">
-  <p class="eyebrow">Než začneš</p>
-  <h1>Příprava krok za krokem</h1>
-  <p class="lead">Všechno, co musí být hotové, než řekneš první větu. Živě se ukazují jen dvě věci: dashboard v Kibaně (slide 6) a smazání produktu ve Swaggeru (slide 16). Obojí se připraví předem.</p>
+  <p class="eyebrow">Poznámky</p>
+  <h1>Příprava</h1>
+  <p class="lead">Živě jen dvě ukázky: Kibana (slide 6) a smazání produktu ve Swaggeru (slide 16). Obojí připravené předem.</p>
 
   <h2>Večer předem</h2>
   <ol>
-    <li>Otevři webovou prezentaci (adresa z Vercelu), vyzkoušej <b>F</b> (celá obrazovka) a <b>P</b> (režim řečníka s textem a časovačem v druhém okně).</li>
-    <li>Záloha bez internetu: v prezentaci otevři adresu s <b>/?print</b> na konci → Ctrl+P → Uložit jako PDF (bez okrajů, s grafikou na pozadí).</li>
-    <li>Nahraj do Kibany novou verzi dashboardu (nahoře má řádek <b>Scénáře</b> s odkazy Baseline, Load, Stress, Spike, Soak a Fuzzing): při běžícím Dockeru <code>python kibana\setup.py</code>. Pak otevři dashboard a jednou klikni na každý scénář.</li>
-    <li>Záložní screenshoty pro případ, že Docker na místě nepojede: dashboard Load (graf provozu + tabulka <i>Endpointy</i>) a výstup kontroly konzistence.</li>
-    <li>Jednou to projdi nahlas se stopkami včetně obou ukázek. Cíl 10–12 minut. Když budeš nad 12, zkrať ukázku v Kibaně na samotnou tabulku <i>Endpointy</i>.</li>
+    <li>Prezentace z Vercelu: <b>F</b> celá obrazovka, <b>P</b> režim řečníka (text + časovač v druhém okně).</li>
+    <li>Záloha bez internetu: adresa prezentace + <b>/?print</b> → Ctrl+P → PDF (bez okrajů, s grafikou na pozadí).</li>
+    <li>Dashboard s řádkem <b>Scénáře</b>: při běžícím Dockeru <code>python kibana\setup.py</code>, pak proklikat všechny scénáře.</li>
+    <li>Záložní screenshoty pro případ, že Docker nepojede: Load (provoz + tabulka <i>Endpointy</i>), výstup consistency.sql.</li>
+    <li>Zkouška nahlas se stopkami, cíl 10–12 min. Nad 12 min → v Kibaně jen tabulka <i>Endpointy</i>.</li>
   </ol>
 
-  <h2>15 minut před prezentací</h2>
+  <h2>15 minut před</h2>
   <ol>
-    <li><b>Docker:</b> spusť Docker Desktop a počkej, až naběhne. V PowerShellu:<br><code>cd D:\ZCU\1.semestr\PTE\semestral\pte-semestral-2</code><br><code>docker compose up -d</code><br><code>docker compose ps</code> → web, db a elasticsearch <i>healthy</i>. Nikdy ne <code>down -v</code>, smazala by se naměřená data.</li>
-    <li><b>Kontrola dat:</b> ve stejném okně spusť<br><code>Get-Content tools\consistency.sql | docker compose exec -T db mariadb -uroot -proot foodapp</code><br>První číslo (objednávky bez položek) musí být <b>0</b>. Když není (zbytek po zkoušce), obnov databázi:<br><code>docker compose rm -sf db; docker volume rm pte-foodapp_db-data; docker compose up -d</code>, počkej asi minutu a kontrolu spusť znovu. Okno nech otevřené: na prezentaci příkaz vrátíš šipkou nahoru.</li>
-    <li><b>Kibana:</b> otevři dashboard a v řádku <b>Scénáře</b> klikni na <b>Load</b> (nebo použij odkaz níže), počkej, až se načtou všechny grafy, jednou sjeď na tabulku <i>Endpointy</i> a vrať se nahoru.</li>
-    <li><b>Swagger</b> (<code>http://localhost:8080/api-docs.html</code>), připrav ukázku chyby:
+    <li><b>Docker:</b> Docker Desktop, pak v PowerShellu<br><code>cd D:\ZCU\1.semestr\PTE\semestral\pte-semestral-2</code><br><code>docker compose up -d</code><br><code>docker compose ps</code> → web, db, elasticsearch <i>healthy</i>. Nikdy <code>down -v</code>, smazalo by naměřená data.</li>
+    <li><b>Konzistence:</b> <code>Get-Content tools\consistency.sql | docker compose exec -T db mariadb -uroot -proot foodapp</code><br>První číslo (objednávky bez položek) = <b>0</b>. Jinak zbytek po zkoušce, reset DB:<br><code>docker compose rm -sf db; docker volume rm pte-foodapp_db-data; docker compose up -d</code>, asi minuta, znovu kontrola. PowerShell zůstává otevřený, na slidu 16 jen šipka nahoru.</li>
+    <li><b>Kibana:</b> dashboard → řádek <b>Scénáře</b> → <b>Load</b>. Počkat na grafy, jednou dolů k tabulce <i>Endpointy</i> a zpět nahoru. Horní lišta bez filtru, časový rozsah nastaví odkaz.</li>
+    <li><b>Swagger</b> (<code>http://localhost:8080/api-docs.html</code>), ukázka chyby:
       <ol type="a">
-        <li><i>POST /auth/login</i> → <code>{"email":"dodavatel@test.cz","password":"heslo123"}</code> → zkopíruj <code>token</code> → tlačítko <b>Authorize</b> → vlož token.</li>
-        <li><i>POST /products</i> → <code>{"name":"Demo pizza","price":150}</code> → 201, poznamenej si <code>product_id</code>.</li>
-        <li>V Authorize se odhlas, <i>POST /auth/login</i> jako <code>zakaznik@test.cz</code> (heslo stejné) → Authorize s jeho tokenem.</li>
-        <li><i>POST /orders</i> → <code>{"items":[{"product_id":ID,"quantity":1}],"delivery_address":"Univerzitní 8, Plzeň","phone":"+420777123456"}</code> → 201.</li>
-        <li>Znovu se přihlas jako <b>dodavatel</b> a dej Authorize (produkt smí smazat jen vlastník). Otevři <i>DELETE /products/{productId}</i>, klikni <b>Try it out</b> a vyplň ID. <b>Nespouštěj.</b></li>
+        <li>Dodavatel: <i>POST /auth/login</i> <code>{"email":"dodavatel@test.cz","password":"heslo123"}</code> → token → <b>Authorize</b>.</li>
+        <li><i>POST /products</i> <code>{"name":"Demo pizza","price":150}</code> → 201, zapsat <code>product_id</code>.</li>
+        <li>Authorize → Logout, login <code>zakaznik@test.cz</code> (stejné heslo) → Authorize.</li>
+        <li><i>POST /orders</i> <code>{"items":[{"product_id":ID,"quantity":1}],"delivery_address":"Univerzitní 8, Plzeň","phone":"+420777123456"}</code> → 201.</li>
+        <li>Zpět dodavatel (mazat smí jen vlastník) → <i>DELETE /products/{productId}</i> → Try it out → vyplněné ID. Execute až živě na slidu 16.</li>
       </ol>
     </li>
-    <li><b>Okna</b> ve stejném pořadí pro Alt+Tab: prezentace → Kibana (Load) → Swagger → PowerShell.</li>
-    <li>Nabíječka, režim Nerušit, prezentace na celou obrazovku (F), režim řečníka v druhém okně (P).</li>
+    <li><b>Okna pro Alt+Tab:</b> prezentace → Kibana → Swagger → PowerShell.</li>
+    <li>Nabíječka, Nerušit, prezentace F, řečník P.</li>
   </ol>
 
   <h2>Odkazy na dashboard</h2>
-  <p>Časový rozsah je v odkazu (UTC = místní čas − 1 h), automatické obnovování je vypnuté. Živě se otevírá jen Load, ostatní jsou pro případné dotazy.</p>
+  <p>Totéž co řádek Scénáře v dashboardu. Časy v odkazu v UTC (místní − 1 h), obnovování vypnuté. Živě jen Load, zbytek pro dotazy.</p>
   <ul class="reading">
     <li><b>Load</b>: 6. 12. 12:03–12:18, ukázka na slidu 6<a href="http://localhost:5601/app/dashboards#/view/delicious-monitoring?_g=(refreshInterval:(pause:!t,value:0),time:(from:'2026-12-06T11:03:00.000Z',to:'2026-12-06T11:18:00.000Z'))">http://localhost:5601/app/dashboards#/view/delicious-monitoring?_g=(refreshInterval:(pause:!t,value:0),time:(from:'2026-12-06T11:03:00.000Z',to:'2026-12-06T11:18:00.000Z'))</a></li>
     <li><b>Stress</b>: 6. 12. 12:28–12:50, req/s se zastaví, procesy Apache 150, CPU ~40 %, 5xx prázdné<a href="http://localhost:5601/app/dashboards#/view/delicious-monitoring?_g=(refreshInterval:(pause:!t,value:0),time:(from:'2026-12-06T11:27:30.000Z',to:'2026-12-06T11:50:00.000Z'))">http://localhost:5601/app/dashboards#/view/delicious-monitoring?_g=(refreshInterval:(pause:!t,value:0),time:(from:'2026-12-06T11:27:30.000Z',to:'2026-12-06T11:50:00.000Z'))</a></li>
@@ -40,5 +40,5 @@
   </ul>
 
   <h2>Po prezentaci</h2>
-  <p>Obnov databázi, ať v ní nezůstane objednávka bez položek: <code>docker compose rm -sf db; docker volume rm pte-foodapp_db-data; docker compose up -d</code>.</p>
+  <p>Reset DB kvůli objednávce bez položek: <code>docker compose rm -sf db; docker volume rm pte-foodapp_db-data; docker compose up -d</code>.</p>
 </section>

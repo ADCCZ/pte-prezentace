@@ -88,7 +88,7 @@ const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
   .cover .sub { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 17pt; color: var(--amber); margin-top: 3pt; }
   .cover .who { margin-top: 10mm; display: flex; justify-content: space-between; font: 9pt 'JetBrains Mono', monospace; letter-spacing: .6pt; color: #A9A294; text-transform: uppercase; }
   .cover .who b { color: #EFEAE0; font-weight: 500; }
-  .legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-bottom: 8mm; }
+  .legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin-bottom: 8mm; }
   .legend div { border: 1pt solid var(--line); padding: 3.2mm 3.6mm; font-size: 9.2pt; line-height: 1.4; }
   .legend b { display: block; font: 500 8pt 'JetBrains Mono', monospace; letter-spacing: .8pt; text-transform: uppercase; color: var(--teal); margin-bottom: 2pt; }
 
@@ -104,7 +104,7 @@ const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
   /* studijní příloha */
   .study { break-before: page; }
   .after-prep { break-after: page; }
-  .text .note { display: block; margin: 2pt 0 3pt; padding: 2pt 0 2pt 7pt; border-left: 2pt solid var(--line); font-size: 8.6pt; line-height: 1.4; font-style: italic; color: var(--muted); }
+  .text .note, .legend .note { display: block; margin: 2pt 0 3pt; padding: 2pt 0 2pt 7pt; border-left: 2pt solid var(--line); font-size: 8.6pt; line-height: 1.4; font-style: italic; color: var(--muted); }
   .study.prep { break-before: auto; margin-top: 9mm; }
   .prep code { font: 8.4pt/1.5 'JetBrains Mono', monospace; background: #ECE7DC; padding: 0 2pt; overflow-wrap: anywhere; }
   .prep ol ol { margin-top: 2pt; }
@@ -136,9 +136,10 @@ const html = `<!doctype html><html lang="cs"><head><meta charset="utf-8">
   <div class="who"><span><b>Oldřich Jan Švehla</b></span><span>${slides.length} slidů, plán ${mmss(total)}</span></div>
 </header>
 <div class="legend">
-  <div><b>Zvýraznění</b><mark>Klíčová věta</mark>, kterou je dobré říct skoro doslova.</div>
-  <div><b>Klik</b><span class="klik">▶ KLIK</span> posune slide o krok (šipka → nebo mezerník).</div>
-  <div><b>Čas</b>Kumulativní plán; v prezentaci ukazuje režim řečníka (klávesa P) i časovač.</div>
+  <div><b>Zvýraznění</b><mark>Klíčové věty</mark>, skoro doslova.</div>
+  <div><b>Klik</b><span class="klik">▶ KLIK</span> posun o krok (šipka → nebo mezerník).</div>
+  <div><b>Poznámky</b><span class="note">Šedá kurzíva: pro mě, nahlas se neříká.</span></div>
+  <div><b>Čas</b>Plán od začátku, v režimu řečníka (P) i časovač.</div>
 </div>
 ${prep}
 <div class="after-prep"></div>
